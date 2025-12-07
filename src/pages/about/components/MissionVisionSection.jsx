@@ -24,9 +24,9 @@ const MissionVisionSection = () => {
               <h3 className="text-2xl font-bold text-gray-900">Our Mission</h3>
             </div>
             <p className="text-gray-600 leading-relaxed text-lg">
-              To empower businesses worldwide with the most effective WhatsApp marketing platform, 
-              enabling them to build authentic relationships with their customers, drive meaningful 
-              engagement, and achieve sustainable growth through the power of conversational commerce.
+              To empower businesses worldwide with comprehensive digital marketing and web development solutions, 
+              enabling them to build a strong online presence, engage their target audience effectively, 
+              and achieve sustainable growth through innovative digital strategies and cutting-edge technology.
             </p>
           </div>
 
@@ -39,9 +39,9 @@ const MissionVisionSection = () => {
               <h3 className="text-2xl font-bold text-gray-900">Our Vision</h3>
             </div>
             <p className="text-gray-600 leading-relaxed text-lg">
-              To become the world's leading conversational marketing platform, where every business 
-              can effortlessly connect with their customers through personalized, AI-driven WhatsApp 
-              experiences that feel natural, valuable, and genuinely helpful.
+              To become the leading digital solutions provider, where every business can effortlessly 
+              establish a powerful online presence, engage customers through multiple digital channels, 
+              and achieve remarkable growth through our comprehensive marketing and development expertise.
             </p>
           </div>
         </div>

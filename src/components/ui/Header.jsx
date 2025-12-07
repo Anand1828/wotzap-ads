@@ -6,13 +6,16 @@ import Button from './Button';
 const Header = ({ openBookDemoModal }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const location = useLocation();
 
   const navigationItems = [
     { label: 'Home', path: '/home-page' },
+    { label: 'Services', path: '/services' },
     { label: 'Features', path: '/features-page' },
     // { label: 'Chatbot Features', path: '/chatbot-features' },
-    { label: 'Pricing', path: '/pricing-page' },
+    // { label: 'Pricing', path: '/pricing-page' },
+    { label: 'About', path: '/about' },
     { label: 'Contact', path: '/contact' },
     // { label: 'Privacy Policy', path: '/privacy-policy' },
     // { label: 'Terms & Conditions', path: '/terms-conditions' },
@@ -21,11 +24,18 @@ const Header = ({ openBookDemoModal }) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY;
+      const scrollPosition = window.pageYOffset;
       setIsScrolled(scrollPosition > 50);
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) {
+        setScrollProgress(100);
+      } else {
+        setScrollProgress(Math.min(100, Math.max(0, (scrollPosition / scrollable) * 100)));
+      }
     };
 
     window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Initial calculation
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -62,7 +72,7 @@ const Header = ({ openBookDemoModal }) => {
             <Link to="/home-page" className="flex items-center h-20 min-w-0">
               <img
                 src="/assets/images/wotzap-logo.png"
-                alt="Wotzap Digital Solution S Logo"
+                alt="SOLUSAN - Google Ads Management & Meta Ads Agency Logo"
                 className="h-30 w-auto max-w-[16rem] mx-auto object-contain"
               />
             </Link>
@@ -94,7 +104,7 @@ const Header = ({ openBookDemoModal }) => {
 
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center space-x-4">
-              <Button
+              {/* <Button
                 variant="primary"
                 onClick={openBookDemoModal}
                 iconName="ArrowRight"
@@ -102,7 +112,16 @@ const Header = ({ openBookDemoModal }) => {
                 className="shadow-cta"
               >
                 Demo Free
-              </Button>
+              </Button> */}
+              {/* <Link to="/login">
+                <Button
+                  variant="outline"
+                  iconName="LogIn"
+                  iconPosition="left"
+                >
+                  Login
+                </Button>
+              </Link> */}
             </div>
 
             {/* Mobile Menu Button */}
@@ -121,9 +140,7 @@ const Header = ({ openBookDemoModal }) => {
           <div className="absolute bottom-0 left-0 w-full h-1 bg-surface-100">
             <div
               className="h-full bg-primary transition-all duration-100 ease-out"
-              style={{
-                width: `${Math.min(100, (window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight)) * 100)}%`
-              }}
+              style={{ width: `${scrollProgress}%` }}
             />
           </div>
         )}
@@ -188,6 +205,16 @@ const Header = ({ openBookDemoModal }) => {
             >
               Demo Free
             </Button>
+            <Link to="/login">
+              <Button
+                variant="outline"
+                fullWidth
+                iconName="LogIn"
+                iconPosition="left"
+              >
+                Login
+              </Button>
+            </Link>
           </div>
         </div>
       </div>

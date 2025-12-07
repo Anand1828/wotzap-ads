@@ -247,7 +247,7 @@ const ROICalculator = ({ openBookDemoModal }) => {
                   </div>
                 )}
 
-                <div className="pt-4">
+                {/* <div className="pt-4">
                   <Button
                     variant="primary"
                     fullWidth
@@ -258,7 +258,7 @@ const ROICalculator = ({ openBookDemoModal }) => {
                   >
                     Start Demo Free
                   </Button>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>

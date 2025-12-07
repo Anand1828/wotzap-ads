@@ -97,16 +97,16 @@ const ContactInfoSection = () => {
                   How quickly can I get started?
                 </h4>
                 <p className="text-gray-600">
-                  You can start sending WhatsApp messages within 24 hours of signing up. Our team will help you set up your account and get your first campaign running.
+                  You can start your digital marketing campaign within 1-2 weeks of signing up. Our team will conduct a comprehensive audit, develop your strategy, and launch your first campaigns.
                 </p>
               </div>
               
               <div>
                 <h4 className="text-lg font-semibold text-gray-900 mb-2">
-                  Do you offer custom integrations?
+                  Do you offer custom marketing strategies?
                 </h4>
                 <p className="text-gray-600">
-                  Yes! We offer custom API integrations for enterprise customers. Contact our technical team to discuss your specific requirements.
+                  Yes! We create custom digital marketing strategies tailored to your business goals, industry, and target audience. Every campaign is unique to your needs.
                 </p>
               </div>
             </div>
@@ -123,10 +123,10 @@ const ContactInfoSection = () => {
               
               <div>
                 <h4 className="text-lg font-semibold text-gray-900 mb-2">
-                  Is there a free trial?
+                  Do you offer free consultations?
                 </h4>
                 <p className="text-gray-600">
-                  Yes! We offer a 14-day free trial with full access to all features. No credit card required to get started.
+                  Yes! We offer free consultations to discuss your marketing goals and create a custom strategy. No obligation required to get started.
                 </p>
               </div>
             </div>

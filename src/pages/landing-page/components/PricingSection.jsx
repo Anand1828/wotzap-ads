@@ -4,10 +4,10 @@ import Button from '../../../components/ui/Button';
 
 const PricingSection = () => {
   const coreFeatures = [
-    { category: 'Messaging', features: ['Unlimited conversations', 'Multi-media support', 'Message templates', 'Auto-replies'] },
-    { category: 'Broadcasting', features: ['Bulk messaging', 'Scheduled campaigns', 'Audience segmentation', 'Campaign analytics'] },
-    { category: 'Automation', features: ['Chatbot integration', 'Workflow automation', 'Smart routing', 'Auto-assignment'] },
-    { category: 'Analytics', features: ['Real-time reporting', 'Performance metrics', 'ROI tracking', 'Custom dashboards'] }
+    { category: 'SEO Services', features: ['Keyword research & optimization', 'On-page & technical SEO', 'Link building strategies', 'Local SEO optimization'] },
+    { category: 'Social Media Marketing', features: ['Multi-platform campaigns', 'Content strategy & creation', 'Paid social advertising', 'Community management'] },
+    { category: 'PPC Advertising', features: ['Google Ads (Search, Display, Shopping)', 'Meta Ads (Facebook & Instagram)', 'LinkedIn, TikTok, Twitter Ads', 'Multi-platform optimization & ROI tracking'] },
+    { category: 'Content Marketing', features: ['Content strategy development', 'Blog & article writing', 'Video content creation', 'Content distribution'] }
   ];
 
   const supportFeatures = [
@@ -50,24 +50,25 @@ const PricingSection = () => {
         <div className="text-center mb-16">
           <div className="inline-flex items-center bg-primary-50 text-primary-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
             <Icon name="Zap" size={16} className="mr-2" />
-            WhatsApp Marketing Solution
+            SOLUSAN Digital Marketing Services
           </div>
           <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
             Complete{' '}
             <span className="text-gradient bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent">
-              Solution
+              Digital Marketing
             </span>
+            {' '}Solution
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Everything you need to succeed with WhatsApp marketing and customer engagement.
+            Everything you need to succeed with comprehensive digital marketing and grow your online presence.
           </p>
         </div>
 
         {/* Features Grid */}
         <div className="mb-16">
           <div className="text-center mb-12">
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">Included Features</h3>
-            <p className="text-gray-600">Everything you need to succeed with WhatsApp marketing</p>
+            <h3 className="text-3xl font-bold text-gray-900 mb-4">Our Digital Marketing Services</h3>
+            <p className="text-gray-600">Comprehensive solutions to grow your business online</p>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -108,16 +109,26 @@ const PricingSection = () => {
             </div>
             
             <p className="text-gray-600 mb-6">
-              Required documents for WhatsApp Business API verification:
+              What we need to get started with your digital marketing campaign:
             </p>
             
             <div className="space-y-3">
-              {businessRequirements.map((doc, index) => (
-                <div key={index} className="flex items-center p-3 bg-gray-50 rounded-lg">
-                  <Icon name="FileText" size={16} className="text-gray-500 mr-3 flex-shrink-0" />
-                  <span className="text-gray-700 text-sm">{doc}</span>
-                </div>
-              ))}
+              <div className="flex items-center p-3 bg-gray-50 rounded-lg">
+                <Icon name="FileText" size={16} className="text-gray-500 mr-3 flex-shrink-0" />
+                <span className="text-gray-700 text-sm">Business goals and objectives</span>
+              </div>
+              <div className="flex items-center p-3 bg-gray-50 rounded-lg">
+                <Icon name="FileText" size={16} className="text-gray-500 mr-3 flex-shrink-0" />
+                <span className="text-gray-700 text-sm">Target audience information</span>
+              </div>
+              <div className="flex items-center p-3 bg-gray-50 rounded-lg">
+                <Icon name="FileText" size={16} className="text-gray-500 mr-3 flex-shrink-0" />
+                <span className="text-gray-700 text-sm">Current marketing performance data</span>
+              </div>
+              <div className="flex items-center p-3 bg-gray-50 rounded-lg">
+                <Icon name="FileText" size={16} className="text-gray-500 mr-3 flex-shrink-0" />
+                <span className="text-gray-700 text-sm">Brand guidelines and assets</span>
+              </div>
             </div>
           </div>
         </div>
@@ -126,9 +137,9 @@ const PricingSection = () => {
         <div className="bg-gradient-to-r from-primary-500 to-secondary-500 rounded-2xl p-8 text-white">
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h3 className="text-2xl font-bold mb-4">Ready to Transform Your Business?</h3>
+              <h3 className="text-2xl font-bold mb-4">Ready to Transform Your Digital Marketing?</h3>
               <p className="text-primary-100 mb-6">
-                Join thousands of businesses already using WhatsApp to engage customers and drive sales.
+                Join thousands of businesses already using SOLUSAN's digital marketing services to grow online and drive results.
               </p>
               
               <div className="text-sm text-primary-100 space-y-2">
@@ -154,15 +165,15 @@ const PricingSection = () => {
               </div>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-end">
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  iconName="Phone"
-                  iconPosition="left"
-                  className="bg-Priority text-primary hover:bg-primary-50"
-                >
-                  Schedule Demo
-                </Button>
+                  <Button
+                    variant="secondary"
+                    size="lg"
+                    iconName="Phone"
+                    iconPosition="left"
+                    className="bg-Priority text-primary hover:bg-primary-50"
+                  >
+                    Schedule Demo
+                  </Button>
               </div>
             </div>
           </div>

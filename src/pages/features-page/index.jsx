@@ -7,6 +7,8 @@ import StickyProgressBar from '../../components/ui/StickyProgressBar';
 import FeatureNavigation from './components/FeatureNavigation';
 import FeatureDemo from './components/FeatureDemo';
 import IntegrationShowcase from './components/IntegrationShowcase';
+import FeatureDetailsSection from './components/FeatureDetailsSection';
+import PlatformCapabilitiesSection from './components/PlatformCapabilitiesSection';
 import Icon from '../../components/AppIcon';
 import Button from '../../components/ui/Button';
 import SupportSection from './components/SupportSection';
@@ -19,131 +21,183 @@ const FeaturesPage = () => {
 
   const categories = [
     {
-      id: 'messaging',
-      name: 'Messaging',
-      icon: 'MessageCircle',
-      description: 'Send bulk messages, create templates, and manage conversations'
+      id: 'google-ads',
+      name: 'Google Ads',
+      icon: 'Search',
+      description: 'Search, Display, Shopping, YouTube & Performance Max campaigns'
     },
     {
-      id: 'automation',
-      name: 'Automation',
-      icon: 'Zap',
-      description: 'Create automated workflows and trigger-based messaging'
+      id: 'meta-ads',
+      name: 'Meta Ads',
+      icon: 'Share2',
+      description: 'Facebook, Instagram, Messenger & Meta Advantage+ campaigns'
     },
     {
-      id: 'analytics',
-      name: 'Analytics',
-      icon: 'BarChart',
-      description: 'Track performance, measure ROI, and optimize campaigns'
+      id: 'multi-platform',
+      name: 'Multi-Platform Ads',
+      icon: 'Globe',
+      description: 'LinkedIn, TikTok, Twitter/X, Snapchat & other platform advertising'
     },
     {
-      id: 'management',
-      name: 'Management',
-      icon: 'Settings',
-      description: 'Organize contacts, manage teams, and configure settings'
+      id: 'optimization',
+      name: 'Campaign Optimization',
+      icon: 'Target',
+      description: 'Conversion optimization, A/B testing & ROI improvement strategies'
     }
   ];
 
   const features = {
-    messaging: [
+    'google-ads': [
       {
-        title: 'Bulk Message Campaign',
-        description: 'Send personalized messages to thousands of contacts with advanced targeting and scheduling capabilities.',
-        demoType: 'bulk-messaging',
+        title: 'Google Search Ads',
+        description: '<strong>Expert management of Google Search Network campaigns</strong> to drive qualified traffic and conversions. We optimize for <strong>4.5x average ROAS, 2.8% CTR, and 450K+ monthly impressions</strong>. Our strategies include keyword optimization, ad copy testing, Quality Score improvement, and smart bidding.',
+        demoType: 'google-ads',
         interactive: true,
         metrics: {
-          deliveryRate: '99.8%',
-          readRate: '98.2%',
-          responseRate: '24.7%'
+          impressions: '450K',
+          clicks: '12,500',
+          ctr: '2.8%',
+          conversions: '456',
+          roas: '4.5x'
         }
       },
       {
-        title: 'Template Management',
-        description: 'Create, manage, and optimize message templates with rich media support and variable personalization.',
-        demoType: 'template-management',
-        interactive: false
+        title: 'Google Display & Shopping Ads',
+        description: '<strong>Display Network and Shopping campaigns</strong> to reach customers across Google\'s vast network. We manage product listings, visual display ads, and shopping campaigns that drive <strong>3.2x ROI and 25%+ conversion rate improvements</strong>.',
+        demoType: 'google-ads',
+        interactive: true,
+        metrics: {
+          reach: '850K',
+          clicks: '18,500',
+          conversions: '890',
+          roas: '3.8x'
+        }
       },
       {
-        title: 'Rich Media Messaging',
-        description: 'Send images, videos, documents, and interactive buttons to create engaging customer experiences.',
-        demoType: 'rich-media',
-        interactive: true
+        title: 'YouTube & Performance Max',
+        description: '<strong>YouTube video advertising and Performance Max campaigns</strong> for maximum reach and conversions. We create engaging video ads and leverage Google\'s AI-powered Performance Max to achieve <strong>5.2x ROAS and 125K+ video views</strong>.',
+        demoType: 'google-ads',
+        interactive: true,
+        metrics: {
+          views: '125K',
+          engagement: '8.5%',
+          conversions: '1,200',
+          roas: '5.2x'
+        }
       }
     ],
-    automation: [
+    'meta-ads': [
       {
-        title: 'Welcome Automation',
-        description: 'Automatically welcome new contacts with personalized message sequences and follow-up campaigns.',
-        demoType: 'automation',
+        title: 'Facebook Ads Management',
+        description: '<strong>Professional Facebook advertising campaigns</strong> with advanced targeting and optimization. We manage News Feed ads, Stories ads, and Messenger ads to achieve <strong>3.2x average ROI, 4.8% engagement rate, and 125K+ monthly reach</strong>.',
+        demoType: 'social-ads',
         interactive: true,
         metrics: {
-          triggerRate: '100%',
-          completionRate: '87.3%',
-          conversionRate: '31.2%'
+          reach: '125K',
+          engagement: '4.8%',
+          clicks: '8,500',
+          roi: '3.2x'
         }
       },
       {
-        title: 'Drip Campaigns',
-        description: 'Create multi-step nurture sequences that guide prospects through your sales funnel.',
-        demoType: 'drip-campaigns',
-        interactive: false
+        title: 'Instagram Ads & Reels',
+        description: '<strong>Instagram advertising including Feed ads, Stories, Reels, and Shopping ads</strong>. We create visually compelling ads that drive <strong>5.5% engagement, 2.8x ROAS, and 98K+ monthly impressions</strong> on Instagram.',
+        demoType: 'social-ads',
+        interactive: true,
+        metrics: {
+          impressions: '98K',
+          engagement: '5.5%',
+          conversions: '650',
+          roas: '2.8x'
+        }
       },
       {
-        title: 'Smart Triggers',
-        description: 'Set up intelligent triggers based on customer behavior, dates, or external events.',
-        demoType: 'smart-triggers',
-        interactive: true
+        title: 'Meta Advantage+ & Messenger Ads',
+        description: '<strong>Meta Advantage+ automated campaigns and Messenger advertising</strong> for maximum performance. We leverage Meta\'s AI-powered tools to achieve <strong>4.2x ROAS and 35% lower cost per acquisition</strong>.',
+        demoType: 'social-ads',
+        interactive: true,
+        metrics: {
+          reach: '150K',
+          conversions: '1,100',
+          cpa: '-35%',
+          roas: '4.2x'
+        }
       }
     ],
-    analytics: [
+    'multi-platform': [
       {
-        title: 'Real-time Dashboard',
-        description: 'Monitor campaign performance with live metrics, delivery rates, and engagement analytics.',
-        demoType: 'analytics',
+        title: 'LinkedIn Advertising',
+        description: '<strong>B2B-focused LinkedIn advertising campaigns</strong> including Sponsored Content, Message Ads, and Dynamic Ads. We target professionals and decision-makers to achieve <strong>0.6% CTR, high-quality leads, and 2.5x ROAS</strong> for B2B businesses.',
+        demoType: 'social-ads',
         interactive: true,
         metrics: {
-          messagesSent: '2,847',
-          readRate: '98.2%',
-          clickRate: '24.7%',
-          revenue: '₹12,450'
+          impressions: '85K',
+          ctr: '0.6%',
+          leads: '450',
+          roas: '2.5x'
         }
       },
       {
-        title: 'Advanced Reports',
-        description: 'Generate detailed reports with custom date ranges, filters, and export options.',
-        demoType: 'advanced-reports',
-        interactive: false
+        title: 'TikTok & Snapchat Ads',
+        description: '<strong>Video-first advertising on TikTok and Snapchat</strong> to reach younger demographics. We create engaging video ads that achieve <strong>8.5% engagement, 150K+ views, and 2.8x ROAS</strong> on these platforms.',
+        demoType: 'social-ads',
+        interactive: true,
+        metrics: {
+          views: '150K',
+          engagement: '8.5%',
+          conversions: '520',
+          roas: '2.8x'
+        }
       },
       {
-        title: 'ROI Tracking',
-        description: 'Track revenue attribution and calculate return on investment for your WhatsApp campaigns.',
-        demoType: 'roi-tracking',
-        interactive: true
+        title: 'Twitter/X & Other Platforms',
+        description: '<strong>Twitter/X advertising and emerging platform campaigns</strong> to diversify your advertising strategy. We manage Promoted Tweets, Video Ads, and campaigns on emerging platforms to maximize reach and engagement.',
+        demoType: 'social-ads',
+        interactive: true,
+        metrics: {
+          reach: '98K',
+          engagement: '3.2%',
+          conversions: '380',
+          roas: '2.2x'
+        }
       }
     ],
-    management: [
+    'optimization': [
       {
-        title: 'Contact Management',
-        description: 'Organize contacts with custom fields, tags, and segments for targeted messaging.',
-        demoType: 'contact-management',
+        title: 'Conversion Rate Optimization',
+        description: '<strong>Advanced conversion optimization strategies</strong> to improve campaign performance and ROI. We A/B test landing pages, ad creatives, and targeting to achieve <strong>35%+ conversion rate improvements and 2.5x ROAS increases</strong>.',
+        demoType: 'conversion-optimization',
         interactive: true,
         metrics: {
-          totalContacts: '2,847',
-          activeContacts: '2,652',
-          segments: '12'
+          conversionRate: '+35%',
+          roas: '+2.5x',
+          cpa: '-28%',
+          revenue: '+45%'
         }
       },
       {
-        title: 'Team Collaboration',
-        description: 'Manage team members with role-based permissions and shared inboxes.',
-        demoType: 'team-collaboration',
-        interactive: false
+        title: 'A/B Testing & Experimentation',
+        description: '<strong>Comprehensive A/B testing framework</strong> for ad copy, creatives, landing pages, and targeting. We run systematic experiments to identify winning variations and continuously improve campaign performance.',
+        demoType: 'conversion-optimization',
+        interactive: true,
+        metrics: {
+          testsRun: '50+/month',
+          winners: '85%',
+          improvement: '+22%',
+          roas: '+1.8x'
+        }
       },
       {
-        title: 'Compliance Tools',
-        description: 'Ensure GDPR compliance with opt-in management and data protection features.',
-        demoType: 'compliance',
-        interactive: true
+        title: 'Budget Optimization & ROAS Improvement',
+        description: '<strong>Strategic budget allocation and ROAS optimization</strong> across all platforms. We analyze performance data to reallocate budgets, optimize bids, and improve overall return on ad spend by <strong>40%+ on average</strong>.',
+        demoType: 'conversion-optimization',
+        interactive: true,
+        metrics: {
+          roas: '+40%',
+          efficiency: '+32%',
+          waste: '-45%',
+          revenue: '+55%'
+        }
       }
     ]
   };
@@ -161,16 +215,16 @@ const FeaturesPage = () => {
   return (
     <>
       <Helmet>
-        <title>Features - Wotzap | Complete Platform Overview</title>
+        <title>Features - SOLUSAN | Google Ads Management Features | Meta Ads Features | PPC Advertising Tools | Campaign Optimization Features</title>
         <meta 
           name="description" 
-          content="Explore all features of Wotzap: bulk messaging, automation, analytics, and contact management. Interactive demos and detailed explanations." 
+          content="Explore SOLUSAN's comprehensive Google Ads management features, Meta Ads features, and PPC advertising tools. Interactive demos showing Google Ads campaign management, Facebook Ads management, Instagram Ads management, LinkedIn Ads, TikTok Ads, Twitter Ads, Snapchat Ads features. See 4.5x ROAS, campaign optimization tools, conversion tracking, audience targeting, bid management, A/B testing, and performance analytics. Best Google Ads agency features and Meta Ads agency tools." 
         />
-        <meta name="keywords" content="Wotzap features, bulk messaging, automation, analytics, contact management, WhatsApp Business API" />
-        <meta property="og:title" content="Features - Wotzap" />
-        <meta property="og:description" content="Comprehensive platform features for WhatsApp marketing success" />
+        <meta name="keywords" content="Google Ads features, Meta Ads features, Facebook Ads features, Instagram Ads features, PPC advertising features, LinkedIn Ads features, TikTok Ads features, Twitter Ads features, Snapchat Ads features, Google Ads management features, Facebook Ads management features, Instagram Ads management features, PPC campaign features, advertising platform features, Google Ads tools, Meta Ads tools, Facebook Ads tools, Instagram Ads tools, campaign management features, ad optimization features, conversion tracking features, ROI tracking features, audience targeting features, ad creative features, bidding strategies, smart bidding, automated campaigns, Performance Max features, Meta Advantage+ features, advertising analytics, campaign reporting, A/B testing features, landing page optimization, conversion optimization features" />
+        <meta property="og:title" content="Features - SOLUSAN Digital Marketing" />
+        <meta property="og:description" content="Comprehensive digital marketing services and features for online success" />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://wotzap.com/features-page" />
+        <link rel="canonical" href="https://solusan.com/features-page" />
       </Helmet>
 
       <div className="min-h-screen bg-background">
@@ -183,31 +237,49 @@ const FeaturesPage = () => {
         {/* Main Content */}
         <main className="">
           {/* Hero Section */}
-          <section className="py-16 bg-gradient-to-br from-primary-50 to-background">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <section className="py-12 lg:py-16 bg-gradient-to-br from-primary-50 via-white to-secondary-50 relative overflow-hidden">
+            {/* Background Pattern */}
+            <div className="absolute inset-0 opacity-5">
+              <div className="absolute top-20 left-10 w-32 h-32 bg-primary rounded-full blur-3xl"></div>
+              <div className="absolute bottom-20 right-10 w-48 h-48 bg-secondary rounded-full blur-3xl"></div>
+            </div>
+            
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
               <div className="text-center">
                 <div className="flex items-center justify-center mb-6">
-                  <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center shadow-lg">
-                    <Icon name="Zap" size={32} className="text-white" />
+                  <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary-600 rounded-2xl flex items-center justify-center shadow-xl transform hover:scale-110 transition-transform">
+                    <Icon name="BarChart2" size={40} className="text-white" />
                   </div>
                 </div>
-                <h1 className="text-4xl md:text-5xl font-bold text-text-primary mb-6">
-                  Powerful Features for
-                  <span className="block text-primary">WhatsApp Marketing Success</span>
+                <h1 className="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6 leading-tight tracking-tight">
+                  Powerful Digital Marketing
+                  <span className="block text-gradient bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mt-2">
+                    Features & Services
+                  </span>
                 </h1>
-                <p className="text-xl text-text-secondary max-w-3xl mx-auto mb-8">
-                  Explore our comprehensive platform through interactive demonstrations and detailed explanations. 
-                  See how each feature can transform your customer engagement.
+                <p className="text-lg md:text-xl text-gray-600 max-w-4xl mx-auto mb-10 leading-relaxed font-normal">
+                  Explore SOLUSAN's comprehensive digital marketing services through interactive demonstrations and <strong className="text-gray-900 font-semibold">detailed explanations</strong>. 
+                  See how each service can transform your online presence and drive business growth with <strong className="text-gray-900 font-semibold">Google Ads, Meta Ads, and multi-platform expertise</strong>.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
                   <Button 
-                    variant="outline" 
+                    variant="primary" 
                     size="lg"
-                    iconName="ExternalLink"
+                    iconName="ArrowRight"
                     iconPosition="right"
+                    className="shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all"
                     onClick={() => setOpenBookDemoModal(true)}
                   >
-                    Demo Free
+                    Get Started Free
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    size="lg"
+                    iconName="Play"
+                    iconPosition="left"
+                    onClick={() => setOpenBookDemoModal(true)}
+                  >
+                    Watch Demo
                   </Button>
                 </div>
               </div>
@@ -215,7 +287,7 @@ const FeaturesPage = () => {
           </section>
 
           {/* Feature Categories Navigation */}
-          <section className="py-16">
+          <section className="py-10 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <FeatureNavigation 
                 categories={categories}
@@ -226,13 +298,17 @@ const FeaturesPage = () => {
           </section>
 
           {/* Feature Demos */}
-          <section className="py-16 bg-surface">
+          <section className="py-12 lg:py-16 bg-gradient-to-b from-white to-gray-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+              <div className="text-center mb-16">
+                <div className="inline-flex items-center bg-primary-50 text-primary-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
+                  <Icon name={activeCategory?.icon} size={16} className="mr-2" />
+                  {activeCategory?.name}
+                </div>
+                <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-6 leading-tight tracking-tight">
                   {activeCategory?.name} Features
                 </h2>
-                <p className="text-xl text-text-secondary max-w-2xl mx-auto">
+                <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed font-normal">
                   {activeCategory?.description}
                 </p>
               </div>
@@ -252,41 +328,55 @@ const FeaturesPage = () => {
             </div>
           </section>
 
+          {/* Feature Details Section */}
+          <FeatureDetailsSection activeCategory={activeCategory} />
+
+          {/* Platform Capabilities Section */}
+          <PlatformCapabilitiesSection />
+
           {/* Implementation Timeline */}
-          <section className="py-16">
+          <section className="py-16 lg:py-24 bg-gradient-to-b from-white via-gray-50/30 to-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">
-                  Implementation Timeline
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4 leading-tight tracking-tight">
+                  Campaign Implementation Timeline
                 </h2>
-                <p className="text-xl text-text-secondary max-w-2xl mx-auto">
-                  Get up and running quickly with our streamlined setup process
+                <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed font-normal">
+                  Get your digital marketing campaigns up and running quickly with our <strong className="text-gray-900 font-semibold">streamlined process</strong> designed for fast results
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Icon name="Clock" size={24} className="text-white" />
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div className="text-center bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                  <div className="w-16 h-16 bg-gradient-to-br from-primary to-primary-600 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <Icon name="Search" size={24} className="text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold text-text-primary mb-2">Day 1</h3>
-                  <p className="text-text-secondary">Account setup and WhatsApp Business API connection</p>
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">Week 1-2</h3>
+                  <p className="text-sm text-text-secondary">SEO audit, keyword research, and strategy development</p>
                 </div>
                 
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Icon name="Upload" size={24} className="text-white" />
+                <div className="text-center bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                  <div className="w-16 h-16 bg-gradient-to-br from-secondary to-secondary-600 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <Icon name="Share2" size={24} className="text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold text-text-primary mb-2">Day 2-3</h3>
-                  <p className="text-text-secondary">Contact import and first campaign setup</p>
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">Week 2-3</h3>
+                  <p className="text-sm text-text-secondary">Social media setup and content calendar creation</p>
                 </div>
                 
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="text-center bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                  <div className="w-16 h-16 bg-gradient-to-br from-accent to-accent-600 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <Icon name="MousePointer" size={24} className="text-white" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">Week 3-4</h3>
+                  <p className="text-sm text-text-secondary">PPC campaign launch and optimization</p>
+                </div>
+                
+                <div className="text-center bg-white rounded-xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                  <div className="w-16 h-16 bg-gradient-to-br from-success to-success-600 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                     <Icon name="TrendingUp" size={24} className="text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold text-text-primary mb-2">Week 1</h3>
-                  <p className="text-text-secondary">Full automation and optimization in place</p>
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">Month 2+</h3>
+                  <p className="text-sm text-text-secondary">Ongoing optimization and performance tracking</p>
                 </div>
               </div>
             </div>
@@ -303,32 +393,40 @@ const FeaturesPage = () => {
        <div className="py-10 max-w-7xl mx-auto px-6 lg:px-8">
        <div className="mt-16 bg-white rounded-2xl shadow-card p-8 border border-gray-100">
           <h3 className="text-2xl font-bold text-gray-900 text-center mb-8">
-            Additional Platform Features
+            Why Choose SOLUSAN Digital Marketing
           </h3>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="text-center">
-              <Icon name="Zap" size={32} color="#16a34a" className="mx-auto mb-3" />
-              <h4 className="font-semibold text-gray-900 mb-2">Lightning Fast</h4>
-              <p className="text-sm text-gray-600">Messages delivered in seconds</p>
+            <div className="text-center bg-gradient-to-br from-primary-50 to-white rounded-xl p-6 border border-primary-100 hover:shadow-lg transition-all">
+              <div className="w-16 h-16 bg-primary rounded-xl flex items-center justify-center mx-auto mb-4 shadow-md">
+                <Icon name="BarChart2" size={32} className="text-white" />
+              </div>
+              <h4 className="font-bold text-gray-900 mb-2">Data-Driven</h4>
+              <p className="text-sm text-gray-600">Analytics and insights for informed decisions</p>
             </div>
             
-            <div className="text-center">
-              <Icon name="Clock" size={32} color="#2563eb" className="mx-auto mb-3" />
-              <h4 className="font-semibold text-gray-900 mb-2">24/7 Availability</h4>
-              <p className="text-sm text-gray-600">Round-the-clock service uptime</p>
+            <div className="text-center bg-gradient-to-br from-secondary-50 to-white rounded-xl p-6 border border-secondary-100 hover:shadow-lg transition-all">
+              <div className="w-16 h-16 bg-secondary rounded-xl flex items-center justify-center mx-auto mb-4 shadow-md">
+                <Icon name="Target" size={32} className="text-white" />
+              </div>
+              <h4 className="font-bold text-gray-900 mb-2">Results-Focused</h4>
+              <p className="text-sm text-gray-600">ROI-driven strategies and campaigns</p>
             </div>
             
-            <div className="text-center">
-              <Icon name="Globe" size={32} color="#7c3aed" className="mx-auto mb-3" />
-              <h4 className="font-semibold text-gray-900 mb-2">Global Reach</h4>
-              <p className="text-sm text-gray-600">Available in 180+ countries</p>
+            <div className="text-center bg-gradient-to-br from-accent-50 to-white rounded-xl p-6 border border-accent-100 hover:shadow-lg transition-all">
+              <div className="w-16 h-16 bg-accent rounded-xl flex items-center justify-center mx-auto mb-4 shadow-md">
+                <Icon name="Zap" size={32} className="text-white" />
+              </div>
+              <h4 className="font-bold text-gray-900 mb-2">Fast Results</h4>
+              <p className="text-sm text-gray-600">See improvements in weeks, not months</p>
             </div>
             
-            <div className="text-center">
-              <Icon name="HeadphonesIcon" size={32} color="#ea580c" className="mx-auto mb-3" />
-              <h4 className="font-semibold text-gray-900 mb-2">Expert Support</h4>
-              <p className="text-sm text-gray-600">Dedicated customer success team</p>
+            <div className="text-center bg-gradient-to-br from-success-50 to-white rounded-xl p-6 border border-success-100 hover:shadow-lg transition-all">
+              <div className="w-16 h-16 bg-success rounded-xl flex items-center justify-center mx-auto mb-4 shadow-md">
+                <Icon name="Users" size={32} className="text-white" />
+              </div>
+              <h4 className="font-bold text-gray-900 mb-2">Expert Team</h4>
+              <p className="text-sm text-gray-600">Certified digital marketing professionals</p>
             </div>
           </div>
         </div>

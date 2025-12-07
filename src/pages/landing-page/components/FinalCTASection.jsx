@@ -66,35 +66,35 @@ const FinalCTASection = ({ openBookDemoModal }) => {
   const benefits = [
     {
       icon: 'Zap',
-      title: '98% Message Read Rate',
-      description: 'vs 2-5% email open rates'
+      title: 'Proven Results',
+      description: 'Data-driven marketing strategies'
     },
     {
       icon: 'TrendingUp',
-      title: '10x Higher Engagement',
-      description: 'Compared to traditional marketing'
+      title: '3x Average ROI',
+      description: 'Measurable growth and success'
     },
     {
       icon: 'Clock',
-      title: '15-Minute Setup',
-      description: 'Start sending campaigns today'
+      title: 'Quick Setup',
+      description: 'Start seeing results fast'
     },
     {
       icon: 'Shield',
-      title: 'Fully Compliant',
-      description: 'WhatsApp Business API certified'
+      title: 'Expert Team',
+      description: 'Certified digital marketing professionals'
     }
   ];
 
   const urgencyFeatures = [
-    'WhatsApp Business API setup',
-    'Pre-built campaign templates library',
-    'Priority onboarding support',
-    'Exclusive access to new features',
+    'Comprehensive digital marketing audit',
+    'Custom marketing strategy development',
+    'Dedicated account manager',
+    'Monthly performance reports & optimization',
   ];
 
   return (
-    <section className="py-16 lg:py-24 bg-gradient-to-br from-primary-50 via-white to-secondary-50 relative overflow-hidden">
+    <section className="py-12 lg:py-20 bg-gradient-to-br from-primary-50 via-white to-secondary-50 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-10 w-32 h-32 bg-primary rounded-full blur-3xl animate-pulse"></div>
@@ -141,13 +141,13 @@ const FinalCTASection = ({ openBookDemoModal }) => {
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-text-primary mb-6 leading-tight">
                 Ready to{' '}
-                <span className="text-gradient">10x Your Customer Engagement</span>
+                <span className="text-gradient">Transform Your Digital Marketing</span>
                 ?
               </h2>
 
               <p className="text-xl text-text-secondary mb-8">
-                Join thousands of businesses already using WhatsApp Marketing Pro to increase sales,
-                improve customer relationships, and automate their marketing.
+                Join thousands of businesses in Ahmedabad already using SOLUSAN's digital marketing services to increase sales,
+                improve customer relationships, and grow their online presence. As the leading <strong className="text-gray-900">Ahmedabad digital marketing agency</strong>, we help local businesses succeed.
               </p>
             </div>
 
@@ -307,7 +307,7 @@ const FinalCTASection = ({ openBookDemoModal }) => {
                   <Icon name="CheckCircle" size={40} className="text-success" />
                 </div>
                 <h3 className="text-2xl font-bold text-text-primary mb-4">
-                  Welcome to Wotzap!
+                  Welcome to SOLUSAN!
                 </h3>
                 <p className="text-text-secondary mb-6">
                   Your account is being set up. You'll receive login details and setup instructions 

@@ -8,12 +8,12 @@ const ContactHeroSection = () => {
         <div className="text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
             Get in Touch
-            <span className="text-green-600 block">With Our Team</span>
+            <span className="text-green-600 block">With SOLUSAN</span>
           </h1>
           
           <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-4xl mx-auto">
-            Have questions about WhatsApp Marketing Pro? Want to schedule a demo? 
-            Our team is here to help you succeed with your marketing goals.
+            Have questions about our digital marketing services? Want to schedule a consultation? 
+            Our team is here to help you succeed with your online marketing goals.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">

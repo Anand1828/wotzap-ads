@@ -8,16 +8,16 @@ const AboutHeroSection = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-            Revolutionizing Business
-            <span className="text-green-600 block">Communication</span>
+            Transforming Business Growth with
+            <span className="text-green-600 block">Digital Marketing Excellence</span>
           </h1>
           
           <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-4xl mx-auto">
-            We're on a mission to help businesses of all sizes harness the power of WhatsApp 
-            to build meaningful relationships with their customers and drive unprecedented growth.
+            SOLUSAN is on a mission to help businesses of all sizes harness the power of comprehensive digital marketing 
+            to build meaningful customer relationships and drive unprecedented online growth.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+          {/* <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
             <Button 
               variant="primary" 
               size="lg"
@@ -35,7 +35,7 @@ const AboutHeroSection = () => {
             >
               Our Story
             </Button>
-          </div>
+          </div> */}
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             <div className="text-center">

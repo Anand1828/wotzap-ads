@@ -14,11 +14,11 @@ const TestimonialsCarousel = () => {
       company: "Fashion E-commerce",
       avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face",
       rating: 5,
-      quote: `WhatsApp Marketing Pro transformed our customer engagement completely. We went from 2% email open rates to 98% WhatsApp read rates. Our sales increased by 340% in just 3 months!`,
+      quote: `SOLUSAN's SEO and social media marketing transformed our online presence completely. We went from ranking on page 3 to top 3 positions for our key keywords. Our organic traffic increased by 340% and sales doubled in just 6 months!`,
       metrics: {
-        before: "2% email open rate",
-        after: "98% WhatsApp read rate",
-        improvement: "340% sales increase"
+        before: "Page 3 search rankings",
+        after: "Top 3 search positions",
+        improvement: "340% traffic increase"
       },
       industry: "E-commerce",
       businessSize: "Small Business",
@@ -31,11 +31,11 @@ const TestimonialsCarousel = () => {
       company: "Taste of Mexico Restaurant Chain",
       avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face",
       rating: 5,
-      quote: `The automation features are incredible. We set up birthday campaigns, order confirmations, and promotional messages that run automatically. Our customer retention improved by 85% and we save 20 hours per week.`,
+      quote: `SOLUSAN's comprehensive digital marketing strategy is incredible. Their PPC campaigns and social media management increased our online orders by 85% and reduced our customer acquisition cost by 40%.`,
       metrics: {
-        before: "Manual messaging chaos",
-        after: "Fully automated workflows",
-        improvement: "85% retention increase"
+        before: "High acquisition costs",
+        after: "Optimized campaigns",
+        improvement: "85% order increase"
       },
       industry: "Restaurant",
       businessSize: "Medium Business",
@@ -48,11 +48,11 @@ const TestimonialsCarousel = () => {
       company: "Foster Family Dental",
       avatar: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&h=150&fit=crop&crop=face",
       rating: 5,
-      quote: `Appointment reminders via WhatsApp reduced our no-show rate from 25% to just 3%. Patients love the convenience and we love the efficiency. The ROI was immediate and substantial.`,
+      quote: `SOLUSAN's local SEO and content marketing helped us dominate our local market. Our website traffic increased by 250% and new patient inquiries tripled. The ROI was immediate and substantial.`,
       metrics: {
-        before: "25% no-show rate",
-        after: "3% no-show rate",
-        improvement: "22% efficiency gain"
+        before: "Low online visibility",
+        after: "Local market leader",
+        improvement: "250% traffic increase"
       },
       industry: "Healthcare",
       businessSize: "Small Practice",
@@ -65,11 +65,11 @@ const TestimonialsCarousel = () => {
       company: "TechGear Solutions",
       avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
       rating: 5,
-      quote: `As a B2B company, we were skeptical about WhatsApp marketing. But the results speak for themselves - 67% response rate on our product announcements compared to 8% with email. Game changer!`,
+      quote: `As a B2B company, we were skeptical about digital marketing ROI. But SOLUSAN's results speak for themselves - 67% increase in qualified leads and 3x ROI on our marketing spend. Game changer!`,
       metrics: {
-        before: "8% email response rate",
-        after: "67% WhatsApp response rate",
-        improvement: "8x better engagement"
+        before: "Low lead generation",
+        after: "High-quality leads",
+        improvement: "67% lead increase"
       },
       industry: "B2B Technology",
       businessSize: "Medium Business",
@@ -82,11 +82,11 @@ const TestimonialsCarousel = () => {
       company: "Organic Beauty Co.",
       avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
       rating: 5,
-      quote: `The personal touch of WhatsApp marketing helped us build stronger relationships with our customers. Our repeat purchase rate increased by 156% and customer lifetime value doubled.`,
+      quote: `SOLUSAN's content marketing and social media strategy helped us build a strong brand presence. Our social media followers increased by 156% and our brand awareness doubled.`,
       metrics: {
-        before: "Low customer retention",
-        after: "Strong customer relationships",
-        improvement: "156% repeat purchases"
+        before: "Low brand awareness",
+        after: "Strong brand presence",
+        improvement: "156% follower growth"
       },
       industry: "Beauty & Wellness",
       businessSize: "Small Business",
@@ -122,17 +122,21 @@ const TestimonialsCarousel = () => {
   const current = testimonials[currentTestimonial];
 
   return (
-    <section id="testimonials" className="py-16 lg:py-24 bg-white">
+    <section id="testimonials" className="py-16 lg:py-24 bg-gradient-to-b from-white via-gray-50/30 to-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-text-primary mb-6">
+        <div className="text-center mb-20">
+          <div className="inline-flex items-center bg-primary-50 text-primary-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
+            <Icon name="Users" size={16} className="mr-2" />
+            Client Success Stories
+          </div>
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-text-primary mb-6 leading-tight">
             Success Stories from{' '}
-            <span className="text-gradient">Real Businesses</span>
+            <span className="text-gradient bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Real Businesses</span>
           </h2>
-          <p className="text-xl text-text-secondary max-w-3xl mx-auto">
-            Join thousands of businesses that have transformed their customer engagement 
-            and increased sales with WhatsApp marketing.
+          <p className="text-xl md:text-2xl text-text-secondary max-w-4xl mx-auto leading-relaxed">
+            Join thousands of businesses that have transformed their online presence 
+            and increased sales with SOLUSAN's comprehensive digital marketing services across <strong className="text-gray-900">Google Ads, Meta Ads, and all platforms</strong>.
           </p>
         </div>
 

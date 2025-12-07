@@ -43,7 +43,7 @@ const features = [
 ];
 
 const integrations = [
-  'Zoho', 'OpenAI', 'QuickSell', 'Shopify', 'Razorpay', 'Google Sheets'
+  'Zoho', 'OpenAI', 'Shopify', 'Razorpay', 'Google Sheets'
 ];
 
 

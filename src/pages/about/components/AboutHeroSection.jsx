@@ -8,25 +8,17 @@ const AboutHeroSection = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="text-center">
           <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-            Revolutionizing Business
-            <span className="text-green-600 block">Communication</span>
+            Empowering Businesses with
+            <span className="text-green-600 block">Digital Excellence</span>
           </h1>
           
           <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-4xl mx-auto">
-            We're on a mission to help businesses of all sizes harness the power of WhatsApp 
-            to build meaningful relationships with their customers and drive unprecedented growth.
+            We're a full-service digital agency providing comprehensive digital marketing services and 
+            cutting-edge web development solutions. Our mission is to help businesses of all sizes 
+            achieve online success through innovative strategies and powerful technology.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-            <Button 
-              variant="primary" 
-              size="lg"
-              iconName="Users"
-              iconPosition="left"
-            >
-              Meet Our Team
-            </Button>
-            
+          {/* <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
             <Button 
               variant="outline" 
               size="lg"
@@ -35,7 +27,7 @@ const AboutHeroSection = () => {
             >
               Our Story
             </Button>
-          </div>
+          </div> */}
 
           {/* Remove the stats grid below */}
         </div>

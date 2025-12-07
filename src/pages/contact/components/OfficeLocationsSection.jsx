@@ -5,31 +5,13 @@ const OfficeLocationsSection = () => {
   const offices = [
     {
       city: 'San Francisco',
-      country: 'USA',
-      address: 'Near Hanuman Mandir, Patel Samaj Road, Sultanabad, Manaveder, Junagadh, Gujarat',
+      country: 'Gujarat, India',
+      address: 'Ahmedabad, Gujarat',
       phone: '9316360039',
       email: ['zanand1828@gmail.com', 'support@wotzapmsg.com'],
       timezone: 'PST (UTC-8)',
       isHeadquarters: true
     },
-    {
-      city: 'London',
-      country: 'UK',
-      address: 'Near Hanuman Mandir, Patel Samaj Road, Sultanabad, Manaveder, Junagadh, Gujarat',
-      phone: '9316360039',
-      email: ['zanand1828@gmail.com', 'support@wotzapmsg.com'],
-      timezone: 'GMT (UTC+0)',
-      isHeadquarters: false
-    },
-    {
-      city: 'Singapore',
-      country: 'Singapore',
-      address: 'Near Hanuman Mandir, Patel Samaj Road, Sultanabad, Manaveder, Junagadh, Gujarat',
-      phone: '9316360039',
-      email: ['zanand1828@gmail.com', 'support@wotzapmsg.com'],
-      timezone: 'SGT (UTC+8)',
-      isHeadquarters: false
-    }
   ];
 
   return (

@@ -73,16 +73,16 @@ const PricingCTA = ({ openBookDemoModal }) => {
 
             <div className="mt-8 p-6 bg-white rounded-lg border border-border">
               <div className="flex items-center mb-4">
-                <Icon name="Award" size={20} className="text-primary mr-2" />
+                <Icon name="Users" size={20} className="text-primary mr-2" />
                 <h4 className="font-semibold text-text-primary">
-                  Industry Recognition
+                  Trusted by Businesses
                 </h4>
               </div>
               <div className="grid grid-cols-2 gap-4 text-sm text-text-secondary">
-                <div>✓ SOC 2 Type II Certified</div>
-                <div>✓ GDPR Compliant</div>
-                <div>✓ ISO 27001 Certified</div>
-                <div>✓ WhatsApp Business Partner</div>
+                <div>✓ Thousands of happy customers</div>
+                <div>✓ Proven results across industries</div>
+                <div>✓ High customer satisfaction</div>
+                <div>✓ Official WhatsApp Business Partner</div>
               </div>
             </div>
           </div>

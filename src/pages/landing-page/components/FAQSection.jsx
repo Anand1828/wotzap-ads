@@ -7,43 +7,43 @@ const FAQSection = ({ openBookDemoModal }) => {
   const faqs = [
     {
       id: 1,
-      question: "Is WhatsApp marketing legal and compliant?",
-      answer: `Yes, absolutely! WhatsApp Marketing Pro is fully compliant with WhatsApp Business API policies and international regulations including GDPR, CCPA, and LGPD.\n\nWe only work with the official WhatsApp Business API, which means:\n• All messages are sent through approved channels\n• Customers must opt-in to receive messages\n• Easy opt-out options are always provided\n• We maintain strict data protection standards\n\nOur compliance team ensures all features meet WhatsApp's terms of service and local regulations in your country.`,
-      category: "Compliance"
+      question: "What digital marketing services does SOLUSAN offer?",
+      answer: `SOLUSAN provides comprehensive digital marketing services including:\n\n**SEO Services:**\n• Keyword research & optimization\n• On-page & technical SEO\n• Link building strategies\n• Local SEO optimization\n\n**Social Media Marketing:**\n• Multi-platform campaign management\n• Content strategy & creation\n• Paid social advertising\n• Community management\n\n**PPC Advertising:**\n• Google Ads (Search, Display, Shopping, YouTube)\n• Meta Ads (Facebook & Instagram)\n• LinkedIn, TikTok, Twitter Ads\n• Multi-platform optimization & ROI tracking\n\n**Content Marketing:**\n• Content strategy development\n• Blog & article writing\n• Video content creation\n• Content distribution\n\nWe tailor our services to your business goals and industry needs.`,
+      category: "Services"
     },
     {
       id: 2,
-      question: "How difficult is it to set up WhatsApp marketing?",
-      answer: `Setting up WhatsApp Marketing Pro is surprisingly simple - most businesses are up and running in under 15 minutes!\n\nHere's what the setup process looks like:\n1. Sign up for your free trial (2 minutes)\n2. Connect your WhatsApp Business account (5 minutes)\n3. Import your contacts or connect your CRM (3 minutes)\n4. Choose from our pre-built templates (2 minutes)\n5. Send your first campaign (3 minutes)\n\nOur setup wizard guides you through each step, and our support team is available 24/7 if you need any help. No technical skills required!`,
-      category: "Setup"
+      question: "How long does it take to see results from digital marketing?",
+      answer: `Digital marketing results vary by service type:\n\n**SEO Results:**\n• Initial improvements: 2-4 weeks\n• Significant rankings: 3-6 months\n• Full potential: 6-12 months\n\n**PPC Advertising:**\n• Immediate visibility: Within 24 hours\n• Optimized campaigns: 2-4 weeks\n• Maximum ROI: 2-3 months\n\n**Social Media Marketing:**\n• Engagement improvements: 2-4 weeks\n• Follower growth: 1-3 months\n• Brand awareness: 3-6 months\n\n**Content Marketing:**\n• Initial traffic: 1-2 months\n• Authority building: 3-6 months\n• Long-term growth: 6-12 months\n\nWe provide monthly reports and optimize continuously for faster results.`,
+      category: "Results"
     },
     {
       id: 3,
-      question: "Will my customers be annoyed by WhatsApp messages?",
-      answer: `This is a common concern, but the data shows the opposite! WhatsApp messages have a 98% read rate and 45% response rate because customers prefer this channel.\n\nHere's why customers love WhatsApp marketing:\n• It's personal and conversational\n• They can respond directly and get immediate help\n• Messages are relevant and timely\n• Easy to opt-out if they change their mind\n\nThe key is sending valuable, relevant messages. Our platform includes smart frequency controls and engagement tracking to ensure you're providing value, not spam. Most businesses see improved customer relationships, not complaints.`,
-      category: "Customer Experience"
-    },
-    {
-      id: 4,
-      question: "How much does WhatsApp Business API cost?",
-      answer: `WhatsApp Business API costs are included in all our plans - no additional fees!\n\nHere's what's included:\n• WhatsApp Business API access\n• Message delivery (conversation-based pricing)\n• Template message approvals\n• 24/7 API support\n\nWhatsApp charges per conversation (not per message), and we've negotiated volume discounts that we pass on to you. Most businesses find WhatsApp marketing 60% more cost-effective than email marketing when you factor in the higher engagement rates.`,
+      question: "How much does digital marketing cost?",
+      answer: `Digital marketing costs vary based on your needs and goals:\n\n**Factors Affecting Cost:**\n• Services required (SEO, PPC, Social Media, etc.)\n• Campaign scope and scale\n• Industry competitiveness\n• Geographic targeting\n• Timeline and goals\n\n**Typical Investment Ranges:**\n• Small businesses: $500-$2,000/month\n• Medium businesses: $2,000-$10,000/month\n• Large enterprises: $10,000+/month\n\nWe offer flexible pricing plans tailored to your budget and objectives. Most clients see positive ROI within 60-90 days. Contact us for a custom quote based on your specific needs.`,
       category: "Pricing"
     },
     {
+      id: 4,
+      question: "Do you work with businesses in my industry?",
+      answer: `Yes! SOLUSAN has experience across multiple industries:\n\n**Industries We Serve:**\n• E-commerce & Retail\n• Healthcare & Medical\n• Real Estate\n• Restaurants & Hospitality\n• Professional Services\n• Technology & SaaS\n• Beauty & Wellness\n• Education\n• Manufacturing\n• And many more!\n\nEach industry has unique marketing challenges and opportunities. Our team creates customized strategies based on your industry's best practices, target audience, and competitive landscape. We've helped businesses of all sizes across various industries achieve their marketing goals.`,
+      category: "Industries"
+    },
+    {
       id: 5,
-      question: "Can I integrate with my existing CRM or e-commerce platform?",
-      answer: `Yes! WhatsApp Marketing Pro integrates with 50+ popular platforms including:\n\n**CRM Systems:**\n• Salesforce, HubSpot, Pipedrive\n• Zoho CRM, Freshworks\n\n**E-commerce Platforms:**\n• Shopify, WooCommerce, Magento\n• BigCommerce, Squarespace\n\n**Other Tools:**\n• Zapier (connects to 3,000+ apps)\n• Google Sheets, Mailchimp\n• Calendly, Stripe\n\nOur API and webhook system makes it easy to sync customer data, trigger automated messages based on actions, and track conversions back to your existing tools. Most integrations take less than 10 minutes to set up.`,
-      category: "Integrations"
+      question: "What makes SOLUSAN different from other digital marketing agencies?",
+      answer: `SOLUSAN stands out through:\n\n**Our Approach:**\n• Data-driven strategies with proven results\n• Transparent reporting and communication\n• Custom solutions tailored to your business\n• Continuous optimization and improvement\n\n**Our Expertise:**\n• Certified digital marketing professionals\n• Latest tools and technologies\n• Industry best practices\n• Multi-channel integration\n\n**Our Commitment:**\n• Dedicated account managers\n• 24/7 support availability\n• Monthly performance reviews\n• ROI-focused campaigns\n\n**Our Results:**\n• 95% client satisfaction rate\n• 3x average ROI increase\n• 300% average traffic growth\n• Proven track record across industries\n\nWe're not just another agency - we're your growth partner.`,
+      category: "Why SOLUSAN"
     },
     {
       id: 6,
-      question: "What kind of results can I expect?",
-      answer: `Based on data from 5,000+ businesses using our platform, here are typical results:\n\n**Engagement Improvements:**\n• 98% message read rate (vs 2-5% email)\n• 45% response rate (vs 1-3% email)\n• 10x higher click-through rates\n\n**Business Impact:**\n• 300% average increase in customer engagement\n• 156% increase in repeat purchases\n• 85% improvement in customer retention\n• 22% reduction in no-shows (for appointment-based businesses)\n\n**Timeline:**\n• Week 1: Setup complete, first campaigns sent\n• Week 2-4: Engagement patterns established\n• Month 2-3: Significant ROI improvements visible\n\nResults vary by industry and implementation, but 94% of our customers see positive ROI within 60 days.`,
-      category: "Results"
+      question: "How do you measure and report digital marketing success?",
+      answer: `We provide comprehensive reporting and analytics:\n\n**Key Metrics Tracked:**\n• Website traffic and rankings\n• Conversion rates and leads\n• ROI and revenue attribution\n• Social media engagement\n• PPC performance\n• Content performance\n\n**Reporting Frequency:**\n• Real-time dashboard access\n• Weekly performance updates\n• Monthly detailed reports\n• Quarterly strategy reviews\n\n**What's Included:**\n• Custom analytics dashboards\n• Detailed performance reports\n• Actionable insights and recommendations\n• Competitive analysis\n• Industry benchmarking\n\nWe believe in transparency and data-driven decisions. You'll always know exactly how your campaigns are performing and where we can improve.`,
+      category: "Reporting"
     }
   ];
 
-  const categories = ["All", "Compliance", "Setup", "Customer Experience", "Pricing", "Integrations", "Results"];
+  const categories = ["All", "Services", "Results", "Pricing", "Industries", "Why SOLUSAN", "Reporting"];
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   const filteredFAQs = selectedCategory === "All"
@@ -64,8 +64,8 @@ const FAQSection = ({ openBookDemoModal }) => {
             <span className="text-gradient">Questions</span>
           </h2>
           <p className="text-xl text-text-secondary max-w-3xl mx-auto">
-            Get answers to common questions about WhatsApp marketing, compliance,
-            and how our platform can help your business grow.
+            Get answers to common questions about digital marketing services,
+            and how SOLUSAN can help your business grow online.
           </p>
         </div>
 
@@ -156,7 +156,7 @@ const FAQSection = ({ openBookDemoModal }) => {
             Still Have Questions?
           </h3>
           <p className="text-text-secondary mb-6">
-            Our WhatsApp marketing experts are here to help you succeed.
+            Our digital marketing experts are here to help you succeed.
             Get personalized answers to your specific questions.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

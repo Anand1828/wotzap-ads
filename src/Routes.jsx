@@ -18,6 +18,7 @@ import PrivacyPolicy from "pages/privacy-policy";
 import TermsConditions from "pages/terms-conditions";
 import RefundCancellationPolicy from "pages/refund-cancellation-policy";
 import ChatbotFeatures from "pages/chatbot-features";
+import Services from "pages/services";
 // import AboutPage from "pages/about";
 // import AboutPage from "pages/about/AboutPage";
 
@@ -38,6 +39,7 @@ const Routes = () => {
           <Route path="/press" element={<Press />} />
           <Route path="/partners" element={<Partners />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/services" element={<Services />} />
           <Route path="/status" element={<Status />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-conditions" element={<TermsConditions />} />

@@ -12,11 +12,11 @@ const AboutPage = () => {
   return (
     <>
       <SEOHead
-        title="About Wotzap - Leading WhatsApp Marketing Solution"
-        description="Learn about Wotzap's mission to revolutionize business communication. Discover our team, story, and commitment to helping businesses grow through WhatsApp marketing."
-        keywords="about wotzap, whatsapp marketing company, business communication, marketing automation team, whatsapp business solution"
-        url="https://wotzap.com/about"
-        image="/assets/images/about-wotzap.jpg"
+        title="About SOLUSAN - Premier Digital Marketing Agency"
+        description="Learn about SOLUSAN's mission to help businesses grow through comprehensive digital marketing services. Discover our team, story, and commitment to delivering results-driven marketing strategies."
+        keywords="about SOLUSAN, digital marketing agency, SEO services, social media marketing, PPC advertising, content marketing, online marketing company"
+        url="https://solusan.com/about"
+        image="/assets/images/about-solusan.jpg"
       />
       
       <div className="min-h-screen bg-white">

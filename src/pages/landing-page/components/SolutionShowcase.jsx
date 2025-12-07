@@ -4,85 +4,69 @@ import Icon from '../../../components/AppIcon';
 
 const SolutionSection = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [selectedBusinessType, setSelectedBusinessType] = useState('ecommerce');
-  const [currentMessageIndex, setCurrentMessageIndex] = useState(0);
+  const [selectedSolution, setSelectedSolution] = useState('google-ads');
+  const [campaignGrowth, setCampaignGrowth] = useState(0);
+  const [roi, setRoi] = useState(0);
 
-  const businessTypes = [
-    { id: 'ecommerce', label: 'E-commerce', icon: 'ShoppingCart' },
-    { id: 'restaurant', label: 'Restaurant', icon: 'UtensilsCrossed' },
-    { id: 'fitness', label: 'Fitness', icon: 'Dumbbell' },
-    { id: 'realestate', label: 'Real Estate', icon: 'Home' }
+  const solutions = [
+    { 
+      id: 'google-ads', 
+      label: 'Google Ads', 
+      icon: 'Search',
+      description: 'Search, Display, Shopping & YouTube',
+      color: 'blue',
+      metrics: { growth: 340, roi: 4.5, traffic: '125K', conversions: '2.8K' }
+    },
+    { 
+      id: 'meta-ads', 
+      label: 'Meta Ads', 
+      icon: 'Share2',
+      description: 'Facebook & Instagram Advertising',
+      color: 'blue',
+      metrics: { growth: 285, roi: 3.2, traffic: '98K', conversions: '1.9K' }
+    },
+    { 
+      id: 'multi-platform', 
+      label: 'Multi-Platform', 
+      icon: 'Globe',
+      description: 'All Platforms Combined',
+      color: 'purple',
+      metrics: { growth: 450, roi: 4.8, traffic: '250K', conversions: '5.2K' }
+    },
+    { 
+      id: 'seo-content', 
+      label: 'SEO & Content', 
+      icon: 'TrendingUp',
+      description: 'Organic Growth Strategy',
+      color: 'green',
+      metrics: { growth: 180, roi: 2.5, traffic: '85K', conversions: '1.2K' }
+    }
   ];
-
-  const messageSequences = {
-    ecommerce: [
-      {
-        type: 'automated',
-        message: `Hi Sarah! 👋\n\nYour cart has some amazing items waiting for you:\n• Wireless Headphones - ₹89\n• Phone Case - ₹24\n\nComplete your purchase now and get FREE shipping! 🚚`,
-        time: '2:34 PM'
-      },
-      {
-        type: 'customer',
-        message: 'Is there a discount available?',
-        time: '2:36 PM'
-      },
-      {
-        type: 'automated',
-        message: `Great question! 🎉\n\nI can offer you 15% off your entire order right now.\n\nUse code: SAVE15\n\nThis expires in 30 minutes. Ready to checkout?`,
-        time: '2:36 PM'
-      }
-    ],
-    restaurant: [
-      {
-        type: 'automated',
-        message: `Hey Mike! 🍕\n\nYour usual Friday pizza night is coming up!\n\nWant me to prepare your regular order?\n• Large Pepperoni Pizza\n• Garlic Bread\n• 2L Coke\n\nReady in 25 minutes!`,
-        time: '5:15 PM'
-      },
-      {
-        type: 'customer',
-        message: 'Yes please! Same address?',
-        time: '5:16 PM'
-      },
-      {
-        type: 'automated',
-        message: `Perfect! ✅\n\nOrder confirmed for 123 Main St.\nTotal: ₹28.50\nEstimated delivery: 6:00 PM\n\nTracking link: bit.ly/order-123`,
-        time: '5:16 PM'
-      }
-    ],
-    fitness: [
-      {
-        type: 'automated',
-        message: `Morning Emma! 💪\n\nYour workout streak is at 12 days - amazing!\n\nToday's personalized workout:\n• 30min HIIT Cardio\n• Upper Body Strength\n• 10min Cool Down\n\nReady to crush it?`, time: '7:00 AM'
-      },
-      {
-        type: 'customer', message: 'Can I modify the cardio part?', time: '7:02 AM'
-      },
-      {
-        type: 'automated', message: `Absolutely! 🎯\n\nBased on your preferences:\n• 20min Yoga Flow (instead of HIIT)\n• Upper Body Strength\n• 15min Meditation\n\nWorkout updated! See you at the gym 🏋️‍♀️`, time: '7:02 AM'
-      }
-    ],
-    realestate: [
-      {
-        type: 'automated',
-        message: `Hi David! 🏠\n\nGreat news! A new property matching your criteria just hit the market:\n\n�� Downtown Condo\n💰 ₹450,000\n🛏️ 2 bed, 2 bath\n📏 1,200 sq ft\n\nWant to schedule a viewing?`,
-        time: '11:30 AM'
-      },
-      {
-        type: 'customer', message: 'Looks interesting! When can we see it?', time: '11:45 AM'
-      },
-      {
-        type: 'automated',
-        message: `Excellent! 📅\n\nI have these slots available:\n• Today 3:00 PM\n• Tomorrow 10:00 AM\n• Tomorrow 2:00 PM\n\nWhich works best for you?\n\nAddress: 456 Oak Street`,
-        time: '11:45 AM'
-      }
-    ]
-  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
+          // Animate metrics
+          const selected = solutions.find(s => s.id === selectedSolution);
+          if (selected) {
+            const growthTimer = setInterval(() => {
+              setCampaignGrowth(prev => {
+                if (prev < selected.metrics.growth) return prev + 10;
+                clearInterval(growthTimer);
+                return selected.metrics.growth;
+              });
+            }, 30);
+            
+            const roiTimer = setInterval(() => {
+              setRoi(prev => {
+                if (prev < selected.metrics.roi) return prev + 0.1;
+                clearInterval(roiTimer);
+                return selected.metrics.roi;
+              });
+            }, 50);
+          }
         }
       },
       { threshold: 0.3 }
@@ -92,172 +76,244 @@ const SolutionSection = () => {
     if (element) observer.observe(element);
 
     return () => observer.disconnect();
-  }, []);
+  }, [selectedSolution]);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const messages = messageSequences[selectedBusinessType];
-      setCurrentMessageIndex(prev => (prev + 1) % messages.length);
-    }, 3000);
+  const getColorClasses = (color) => {
+    const colorMap = {
+      blue: {
+        bg: 'bg-blue-50',
+        border: 'border-blue-500',
+        icon: 'text-blue-600',
+        badge: 'bg-blue-100 text-blue-700',
+        gradient: 'from-blue-500 to-blue-600'
+      },
+      purple: {
+        bg: 'bg-purple-50',
+        border: 'border-purple-500',
+        icon: 'text-purple-600',
+        badge: 'bg-purple-100 text-purple-700',
+        gradient: 'from-purple-500 to-purple-600'
+      },
+      green: {
+        bg: 'bg-green-50',
+        border: 'border-green-500',
+        icon: 'text-green-600',
+        badge: 'bg-green-100 text-green-700',
+        gradient: 'from-green-500 to-green-600'
+      }
+    };
+    return colorMap[color] || colorMap.blue;
+  };
 
-    return () => clearInterval(interval);
-  }, [selectedBusinessType]);
-
-  const currentMessages = messageSequences[selectedBusinessType];
+  const selectedSolutionData = solutions.find(s => s.id === selectedSolution);
+  const colors = selectedSolutionData ? getColorClasses(selectedSolutionData.color) : getColorClasses('blue');
 
   return (
-    <section id="solution-section" className="py-20 lg:py-32 bg-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section id="solution-section" className="py-12 lg:py-20 bg-gradient-to-br from-white via-primary-50/20 to-white relative overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-20 right-20 w-96 h-96 bg-primary rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 left-20 w-64 h-64 bg-secondary rounded-full blur-3xl"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* Section Header */}
-        <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+        <div className={`text-center mb-12 lg:mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <div className="inline-flex items-center bg-primary-50 text-primary-700 px-4 py-2 rounded-full text-sm font-medium mb-5">
+            <Icon name="Zap" size={16} className="mr-2" />
+            The Complete Solution
+          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-5 leading-tight">
             The Solution Is
-            <span className="text-green-600 block mt-2">WhatsApp Marketing Automation</span>
+            <span className="block text-gradient bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent mt-2">
+              Expert Digital Marketing Management
+            </span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            See how personalized WhatsApp messages can transform your business.
-            Choose your industry and watch the magic happen.
+          <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed font-normal">
+            See how <strong className="text-gray-900 font-semibold">Google Ads</strong> and <strong className="text-gray-900 font-semibold">Meta Ads</strong> expertise from the leading <strong className="text-gray-900 font-semibold">Ahmedabad digital marketing agency</strong> can transform your business. 
+            Choose your marketing focus and discover real results from our proven strategies for businesses in Ahmedabad.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Business Type Selector */}
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+          {/* Solution Selector */}
           <div className={`transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}>
-            <h3 className="text-2xl font-bold text-gray-900 mb-6">Select Your Business Type:</h3>
+            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8">Select Your Marketing Focus:</h3>
 
-            <div className="grid grid-cols-2 gap-4 mb-8">
-              {businessTypes.map((type) => (
-                <button
-                  key={type.id}
-                  onClick={() => {
-                    setSelectedBusinessType(type.id);
-                    setCurrentMessageIndex(0);
-                  }}
-                  className={`p-4 rounded-xl border-2 transition-all duration-300 ${selectedBusinessType === type.id
-                      ? 'border-green-500 bg-green-50 text-green-700' : 'border-gray-200 hover:border-green-300 text-gray-700'
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+              {solutions.map((solution) => {
+                const isSelected = selectedSolution === solution.id;
+                const solColors = getColorClasses(solution.color);
+                return (
+                  <button
+                    key={solution.id}
+                    onClick={() => {
+                      setSelectedSolution(solution.id);
+                      setCampaignGrowth(0);
+                      setRoi(0);
+                    }}
+                    className={`p-6 rounded-2xl border-2 transition-all duration-300 text-left group ${
+                      isSelected
+                        ? `${solColors.border} ${solColors.bg} shadow-xl scale-105` 
+                        : 'border-gray-200 hover:border-gray-300 bg-white hover:shadow-lg'
                     }`}
-                >
-                  <div className="flex flex-col items-center gap-2">
-                    <Icon
-                      name={type.icon}
-                      size={32}
-                      color={selectedBusinessType === type.id ? '#16a34a' : '#6b7280'}
-                    />
-                    <span className="font-semibold">{type.label}</span>
-                  </div>
-                </button>
-              ))}
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className={`w-14 h-14 ${solColors.bg} rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 ${isSelected ? 'scale-110 rotate-3' : 'group-hover:scale-105'}`}>
+                        <Icon
+                          name={solution.icon}
+                          size={28}
+                          className={solColors.icon}
+                        />
+                      </div>
+                      <div className="flex-1">
+                        <div className={`font-bold text-lg mb-1 ${isSelected ? solColors.icon : 'text-gray-900'}`}>
+                          {solution.label}
+                        </div>
+                        <div className="text-sm text-gray-600">{solution.description}</div>
+                        {isSelected && (
+                          <div className={`mt-3 inline-block ${solColors.badge} px-3 py-1 rounded-full text-xs font-bold`}>
+                            ✓ Active Campaign
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Benefits List */}
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                  <Icon name="Zap" size={16} color="#16a34a" />
-                </div>
-                <span className="text-gray-700">Automated personalized messaging</span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                  <Icon name="Target" size={16} color="#16a34a" />
-                </div>
-                <span className="text-gray-700">Smart customer segmentation</span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                  <Icon name="BarChart" size={16} color="#16a34a" />
-                </div>
-                <span className="text-gray-700">Real-time analytics & insights</span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                  <Icon name="Shield" size={16} color="#16a34a" />
-                </div>
-                <span className="text-gray-700">WhatsApp Business API compliant</span>
+            {/* Key Benefits */}
+            <div className="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 border-2 border-gray-200 shadow-lg">
+              <h4 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                <Icon name="CheckCircle" size={24} className="text-primary" />
+                What You Get:
+              </h4>
+              <div className="space-y-4">
+                {[
+                  { icon: 'Search', text: 'Expert campaign management & optimization' },
+                  { icon: 'Target', text: 'Precise audience targeting & segmentation' },
+                  { icon: 'BarChart2', text: 'Real-time analytics & performance tracking' },
+                  { icon: 'TrendingUp', text: 'Continuous ROI improvement & scaling' },
+                  { icon: 'Shield', text: 'Multi-platform integration & management' }
+                ].map((benefit, idx) => (
+                  <div key={idx} className="flex items-center gap-3 group">
+                    <div className={`w-10 h-10 ${colors.bg} rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110`}>
+                      <Icon name={benefit.icon} size={20} className={colors.icon} />
+                    </div>
+                    <span className="text-gray-700 font-medium">{benefit.text}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* WhatsApp Conversation Simulator */}
+          {/* Marketing Dashboard Preview */}
           <div className={`transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}>
-            <div className="bg-gray-100 rounded-2xl p-6 max-w-md mx-auto">
-              {/* WhatsApp Header */}
-              <div className="bg-green-600 text-white p-4 rounded-t-xl flex items-center gap-3">
-                <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
-                  <Icon name="Store" size={20} color="#16a34a" />
+            <div className="bg-white rounded-3xl shadow-2xl border-2 border-gray-200 overflow-hidden max-w-lg mx-auto">
+              {/* Dashboard Header */}
+              <div className={`bg-gradient-to-r ${colors.gradient} text-white p-6 flex items-center gap-4`}>
+                <div className="w-14 h-14 bg-white/20 backdrop-blur-lg rounded-2xl flex items-center justify-center">
+                  <Icon name="BarChart2" size={28} className="text-white" />
                 </div>
                 <div>
-                  <h4 className="font-semibold">Your Business</h4>
-                  <p className="text-xs opacity-90">Online now</p>
+                  <h4 className="font-bold text-lg">{selectedSolutionData?.label} Dashboard</h4>
+                  <p className="text-sm opacity-90">Live Performance Metrics</p>
                 </div>
               </div>
 
-              {/* Messages */}
-              <div className="bg-white p-4 space-y-4 min-h-[400px] max-h-[400px] overflow-y-auto">
-                {currentMessages.map((msg, index) => (
-                  <div
-                    key={index}
-                    className={`transition-all duration-500 ${index <= currentMessageIndex ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-                      }`}
-                  >
-                    <div className={`flex ${msg.type === 'customer' ? 'justify-end' : 'justify-start'}`}>
-                      <div className={`max-w-xs p-3 rounded-lg ${msg.type === 'customer' ? 'bg-green-500 text-white' : 'bg-gray-100 text-gray-800'
-                        }`}>
-                        <p className="text-sm whitespace-pre-line">{msg.message}</p>
-                        <p className={`text-xs mt-1 ${msg.type === 'customer' ? 'text-green-100' : 'text-gray-500'
-                          }`}>
-                          {msg.time}
-                        </p>
-                      </div>
+              {/* Marketing Metrics */}
+              <div className="bg-gradient-to-br from-gray-50 to-white p-6 space-y-6 min-h-[450px]">
+                {/* Main Growth Metric */}
+                <div className="bg-white rounded-2xl p-6 shadow-lg border-2 border-gray-100">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-sm font-semibold text-gray-600">Campaign Growth</span>
+                    <div className={`${colors.bg} rounded-full p-2`}>
+                      <Icon name="TrendingUp" size={20} className={colors.icon} />
                     </div>
                   </div>
-                ))}
-              </div>
-
-              {/* Message Input */}
-              <div className="bg-gray-50 p-3 rounded-b-xl flex items-center gap-2">
-                <div className="flex-1 bg-white rounded-full px-4 py-2 text-sm text-gray-500">
-                  Type a message...
+                  <div className="text-4xl font-extrabold text-gray-900 mb-1">+{campaignGrowth}%</div>
+                  <div className={`text-sm font-semibold ${colors.icon}`}>vs last month</div>
                 </div>
-                <button className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                  <Icon name="Send" size={16} color="white" />
-                </button>
+
+                {/* Metrics Grid */}
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="bg-white rounded-xl p-4 shadow-md border border-gray-100">
+                    <div className="text-xs font-semibold text-gray-600 mb-2">Traffic</div>
+                    <div className={`text-2xl font-bold ${colors.icon} mb-1`}>{selectedSolutionData?.metrics.traffic}</div>
+                    <div className="text-xs text-green-600 font-semibold">+{Math.floor(campaignGrowth * 0.3)}%</div>
+                  </div>
+                  <div className="bg-white rounded-xl p-4 shadow-md border border-gray-100">
+                    <div className="text-xs font-semibold text-gray-600 mb-2">Conversions</div>
+                    <div className={`text-2xl font-bold ${colors.icon} mb-1`}>{selectedSolutionData?.metrics.conversions}</div>
+                    <div className="text-xs text-green-600 font-semibold">+{Math.floor(campaignGrowth * 0.2)}%</div>
+                  </div>
+                  <div className="bg-white rounded-xl p-4 shadow-md border border-gray-100">
+                    <div className="text-xs font-semibold text-gray-600 mb-2">ROI</div>
+                    <div className={`text-2xl font-bold ${colors.icon} mb-1`}>{roi.toFixed(1)}x</div>
+                    <div className="text-xs text-green-600 font-semibold">+{Math.floor(roi * 10)}%</div>
+                  </div>
+                  <div className="bg-white rounded-xl p-4 shadow-md border border-gray-100">
+                    <div className="text-xs font-semibold text-gray-600 mb-2">CTR</div>
+                    <div className={`text-2xl font-bold ${colors.icon} mb-1`}>{(campaignGrowth * 0.15).toFixed(1)}%</div>
+                    <div className="text-xs text-green-600 font-semibold">Above Avg</div>
+                  </div>
+                </div>
+
+                {/* Active Campaigns */}
+                <div className="bg-white rounded-xl p-5 shadow-md border border-gray-100">
+                  <div className="text-sm font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <Icon name="Zap" size={18} className={colors.icon} />
+                    Active Campaigns
+                  </div>
+                  <div className="space-y-3">
+                    {[
+                      { name: 'Google Ads', status: selectedSolution === 'google-ads' || selectedSolution === 'multi-platform' },
+                      { name: 'Meta Ads (FB & IG)', status: selectedSolution === 'meta-ads' || selectedSolution === 'multi-platform' },
+                      { name: 'LinkedIn Ads', status: selectedSolution === 'multi-platform' },
+                      { name: 'SEO Campaign', status: selectedSolution === 'seo-content' || selectedSolution === 'multi-platform' }
+                    ].map((campaign, idx) => (
+                      <div key={idx} className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700 font-medium">{campaign.name}</span>
+                        <div className={`flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold ${
+                          campaign.status 
+                            ? 'bg-green-100 text-green-700' 
+                            : 'bg-gray-100 text-gray-500'
+                        }`}>
+                          {campaign.status ? (
+                            <>
+                              <Icon name="CheckCircle" size={14} />
+                              Active
+                            </>
+                          ) : (
+                            'Inactive'
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Conversation Stats */}
-            <div className="mt-6 grid grid-cols-3 gap-4 text-center">
-              <div className="bg-green-50 rounded-lg p-3">
-                <div className="text-2xl font-bold text-green-600">98%</div>
-                <div className="text-xs text-green-700">Open Rate</div>
-              </div>
-              <div className="bg-blue-50 rounded-lg p-3">
-                <div className="text-2xl font-bold text-blue-600">45%</div>
-                <div className="text-xs text-blue-700">Response Rate</div>
-              </div>
-              <div className="bg-purple-50 rounded-lg p-3">
-                <div className="text-2xl font-bold text-purple-600">12x</div>
-                <div className="text-xs text-purple-700">ROI Increase</div>
-              </div>
+            {/* Performance Stats */}
+            <div className="mt-8 grid grid-cols-3 gap-4">
+              {[
+                { value: '95%', label: 'Satisfaction', bg: 'bg-green-50', border: 'border-green-200', text: 'text-green-600', textLabel: 'text-green-700' },
+                { value: `${roi.toFixed(1)}x`, label: 'Avg ROI', bg: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-600', textLabel: 'text-blue-700' },
+                { value: '500+', label: 'Clients', bg: 'bg-purple-50', border: 'border-purple-200', text: 'text-purple-600', textLabel: 'text-purple-700' }
+              ].map((stat, idx) => (
+                <div key={idx} className={`${stat.bg} rounded-2xl p-4 text-center border-2 ${stat.border} shadow-md hover:shadow-lg transition-shadow`}>
+                  <div className={`text-3xl font-extrabold ${stat.text} mb-1`}>{stat.value}</div>
+                  <div className={`text-xs font-bold ${stat.textLabel}`}>{stat.label}</div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
         {/* Bottom CTA */}
-        <div className={`text-center mt-16 transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <Button
-            variant="primary"
-            size="xl"
-            iconName="ArrowRight"
-            iconPosition="right"
-            className="shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300"
-          >
-            See How It Works For Your Business
-          </Button>
-        </div>
+       
       </div>
     </section>
   );

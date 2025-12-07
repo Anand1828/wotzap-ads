@@ -94,8 +94,8 @@ const InteractiveDemoSection = ({ openBookDemoModal }) => {
             <span className="text-green-600 block mt-2">Interactive Demo</span>
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            See exactly how your WhatsApp campaigns will look. Customize messages with your business name 
-            and watch the automation in action.
+            See exactly how your digital marketing campaigns will work. Customize strategies with your business details 
+            and discover the power of professional marketing.
           </p>
         </div>
 
@@ -176,65 +176,62 @@ const InteractiveDemoSection = ({ openBookDemoModal }) => {
             </div>
           </div>
 
-          {/* WhatsApp Preview */}
+          {/* Marketing Campaign Preview */}
           <div className={`transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}>
-            <div className="bg-gray-100 rounded-2xl p-6 max-w-md mx-auto">
-              {/* WhatsApp Header */}
-              <div className="bg-green-600 text-white p-4 rounded-t-xl flex items-center gap-3">
+            <div className="bg-white rounded-2xl p-6 max-w-md mx-auto shadow-xl border border-gray-200">
+              {/* Campaign Header */}
+              <div className="bg-gradient-to-r from-primary to-secondary text-white p-4 rounded-t-xl flex items-center gap-3">
                 <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
-                  <Icon name="Store" size={20} color="#16a34a" />
+                  <Icon name="Volume2" size={20} color="#16a34a" />
                 </div>
                 <div>
                   <h4 className="font-semibold">{displayBusinessName}</h4>
-                  <p className="text-xs opacity-90">Business Account</p>
+                  <p className="text-xs opacity-90">Marketing Campaign</p>
                 </div>
                 <div className="ml-auto">
                   <Icon name="MoreVertical" size={20} color="white" />
                 </div>
               </div>
 
-              {/* Message Preview */}
-              <div className="bg-white p-4 min-h-[400px]">
+              {/* Campaign Preview */}
+              <div className="bg-gray-50 p-4 min-h-[400px]">
                 {isPreviewActive ? (
                   <div className="animate-fade-in">
-                    <div className="bg-gray-100 rounded-lg p-4 mb-4">
+                    <div className="bg-white rounded-lg p-4 mb-4 shadow-sm border border-gray-200">
                       <h4 className="font-semibold text-gray-900 mb-2">
                         {currentTemplate.title.replace('{{business_name}}', displayBusinessName)}
                       </h4>
-                      <p className="text-sm text-gray-800 whitespace-pre-line">
+                      <p className="text-sm text-gray-800 whitespace-pre-line mb-3">
                         {currentTemplate.message
                           .replace(/{{business_name}}/g, displayBusinessName)
                           .replace('{{customer_name}}', 'Sarah')
                           .replace('{{cart_items}}', '• Wireless Headphones - $89\n• Phone Case - $24')
                           .replace('{{cart_total}}', '$113.00')}
                       </p>
-                      <div className="flex justify-between items-center mt-3">
-                        <span className="text-xs text-gray-500">2:34 PM</span>
-                        <div className="flex gap-1">
-                          <Icon name="Check" size={12} color="#16a34a" />
-                          <Icon name="Check" size={12} color="#16a34a" />
-                        </div>
+                      <div className="flex items-center gap-2 text-xs text-gray-500">
+                        <Icon name="Calendar" size={12} />
+                        <span>Campaign Active</span>
                       </div>
                     </div>
 
-                    {/* Engagement Metrics */}
+                    {/* Campaign Metrics */}
                     <div className="bg-green-50 rounded-lg p-3 border border-green-200">
                       <div className="flex items-center gap-2 mb-2">
                         <Icon name="TrendingUp" size={16} color="#16a34a" />
-                        <span className="text-sm font-semibold text-green-800">Live Metrics</span>
+                        <span className="text-sm font-semibold text-green-800">Campaign Performance</span>
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-center">
                         <div>
-                          <div className="text-lg font-bold text-green-600">98%</div>
-                          <div className="text-xs text-green-700">Delivered</div>
+                          <div className="text-lg font-bold text-green-600">12.5K</div>
+                          <div className="text-xs text-green-700">Reach</div>
                         </div>
                         <div>
-                          <div className="text-lg font-bold text-blue-600">67%</div>
-                          <div className="text-xs text-blue-700">Opened</div>
+                          <div className="text-lg font-bold text-blue-600">3.2%</div>
+                          <div className="text-xs text-blue-700">CTR</div>
                         </div>
                         <div>
-                          <div className="text-lg font-bold text-purple-600">23%</div>
-                          <div className="text-xs text-purple-700">Clicked</div>
+                          <div className="text-lg font-bold text-purple-600">456</div>
+                          <div className="text-xs text-purple-700">Conversions</div>
                         </div>
                       </div>
                     </div>
@@ -242,17 +239,17 @@ const InteractiveDemoSection = ({ openBookDemoModal }) => {
                 ) : (
                   <div className="flex items-center justify-center h-full text-gray-500">
                     <div className="text-center">
-                      <Icon name="MessageCircle" size={48} color="#d1d5db" className="mx-auto mb-4" />
-                      <p className="text-sm">Click "Preview Your Campaign" to see your message</p>
+                      <Icon name="BarChart2" size={48} color="#d1d5db" className="mx-auto mb-4" />
+                      <p className="text-sm">Click "Preview Your Campaign" to see your strategy</p>
                     </div>
                   </div>
                 )}
               </div>
 
-              {/* Message Input */}
+              {/* Campaign Status */}
               <div className="bg-gray-50 p-3 rounded-b-xl flex items-center gap-2">
                 <div className="flex-1 bg-white rounded-full px-4 py-2 text-sm text-gray-500">
-                  Automated message - no manual input needed
+                  Multi-channel campaign - automated optimization
                 </div>
                 <button className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
                   <Icon name="Zap" size={16} color="white" />
@@ -264,15 +261,15 @@ const InteractiveDemoSection = ({ openBookDemoModal }) => {
             <div className="mt-6 space-y-3">
               <div className="flex items-center gap-3 text-sm text-gray-600">
                 <Icon name="Check" size={16} color="#16a34a" />
-                <span>Personalized with customer data</span>
+                <span>Data-driven campaign strategies</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-gray-600">
                 <Icon name="Check" size={16} color="#16a34a" />
-                <span>Automatically triggered by customer actions</span>
+                <span>Multi-channel marketing automation</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-gray-600">
                 <Icon name="Check" size={16} color="#16a34a" />
-                <span>Real-time delivery and engagement tracking</span>
+                <span>Real-time analytics and performance tracking</span>
               </div>
             </div>
           </div>
@@ -282,12 +279,12 @@ const InteractiveDemoSection = ({ openBookDemoModal }) => {
         <div className={`text-center mt-16 transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="bg-green-50 rounded-2xl p-8 border border-green-200">
             <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              Ready to automate your WhatsApp marketing?
+              Ready to transform your digital marketing?
             </h3>
             <p className="text-gray-600 mb-6">
-              Start your free trial and create campaigns like this in minutes, not hours.
+              Get started with our comprehensive digital marketing services and see results in weeks, not months.
             </p>
-            <Button 
+            {/* <Button 
               variant="primary" 
               size="xl"
               iconName="ArrowRight"
@@ -296,7 +293,7 @@ const InteractiveDemoSection = ({ openBookDemoModal }) => {
               onClick={openBookDemoModal}
             >
               Demo Free
-            </Button>
+            </Button> */}
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import Button from './Button';
 import Input from './Input';
 import Modal from './Modal';
+import { sendEmail, sendEmailViaFormspree } from '../../utils/emailService';
 
 const BookDemoForm = ({ onSuccess }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -14,12 +15,20 @@ const BookDemoForm = ({ onSuccess }) => {
     setIsSubmitting(true);
     setSubmitStatus(null);
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      // Try Formspree first (easiest setup), fallback to regular email service
+      try {
+        await sendEmailViaFormspree(data, 'demo');
+      } catch (formspreeError) {
+        // Fallback to regular email service
+        await sendEmail(data, 'demo');
+      }
+      
       setSubmitStatus('success');
       reset();
       if (onSuccess) onSuccess();
       setTimeout(() => setSubmitStatus(null), 4000);
     } catch (e) {
+      console.error('Form submission error:', e);
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);

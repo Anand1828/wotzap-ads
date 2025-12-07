@@ -6,71 +6,71 @@ const BenefitsGrid = () => {
 
   const benefits = [
     {
-      id: 'bulk-messaging',
-      title: 'Bulk Messaging',
-      description: 'Send personalized messages to thousands of customers instantly with smart contact segmentation.',
-      icon: 'Send',
+      id: 'seo-marketing',
+      title: 'SEO & Search Marketing',
+      description: 'Boost your online visibility and drive organic traffic with comprehensive SEO strategies and optimization techniques.',
+      icon: 'Search',
       color: 'primary',
       features: [
-        'Send up to 10,000 messages per day',
-        'Smart contact segmentation',
-        'Personalized message variables',
-        'Scheduled message delivery'
+        'Keyword research & optimization',
+        'On-page & technical SEO',
+        'Link building strategies',
+        'Local SEO optimization'
       ],
       demo: {
-        title: 'Bulk Campaign Demo',
-        content: 'Hi {{name}}! 🎉\n\nYour favorite items are back in stock!\n\nGet 15% off with code BACK15\n\nShop now: {{store_link}}'
+        title: 'SEO Campaign Results',
+        content: 'Organic Traffic: +340%\nKeyword Rankings: 45+ top 10\nBacklinks: 1,200+\nDomain Authority: +15 points'
       }
     },
     {
-      id: 'automation',
-      title: 'Smart Automation',
-      description: 'Set up intelligent workflows that respond to customer actions and trigger personalized messages.',
-      icon: 'Zap',
+      id: 'social-media',
+      title: 'Social Media Marketing',
+      description: 'Engage your audience across all major platforms with strategic content, paid advertising, and community management.',
+      icon: 'Share2',
       color: 'secondary',
       features: [
-        'Trigger-based workflows',
-        'Customer journey mapping',
-        'Behavioral targeting',
-        'A/B testing automation'
+        'Multi-platform campaigns',
+        'Content strategy & creation',
+        'Paid social advertising',
+        'Community management'
       ],
       demo: {
-        title: 'Automation Workflow',
-        content: 'New Customer → Welcome Message → Product Recommendations → Follow-up Survey'
+        title: 'Social Media Performance',
+        content: 'Reach: 125K users\nEngagement: 4.8%\nFollowers: +2,500/month\nROI: 3.2x'
       }
     },
     {
-      id: 'analytics',
-      title: 'Real-Time Analytics',
-      description: 'Track message delivery, read rates, and conversions with comprehensive reporting dashboard.',
-      icon: 'BarChart3',
+      id: 'ppc-advertising',
+      title: 'PPC & Paid Advertising',
+      description: 'Expert management of Google Ads, Meta (Facebook & Instagram) Ads, LinkedIn Ads, TikTok Ads, and other leading platforms. We create, optimize, and manage high-performing campaigns that drive qualified leads.',
+      icon: 'MousePointer',
       color: 'accent',
       features: [
-        '98% message delivery rate',
-        'Real-time read receipts',
-        'Conversion tracking',
-        'ROI measurement'
+        'Google Ads (Search, Display, Shopping)',
+        'Meta Ads (Facebook & Instagram)',
+        'LinkedIn, TikTok, Twitter Ads',
+        'Conversion optimization & ROI tracking'
       ],
       demo: {
-        title: 'Analytics Overview',
-        content: 'Messages Sent: 5,247\nRead Rate: 98.2%\nClick Rate: 34.5%\nConversions: 456'
+        title: 'Multi-Platform PPC Performance',
+        content: 'Google Ads: 450K impressions\nMeta Ads: 125K reach\nLinkedIn: 45K impressions\nTotal Conversions: 456\nCombined ROAS: 4.5x'
       }
     },
     {
-      id: 'contact-management',
-      title: 'Contact Management',
-      description: 'Organize and segment your customer database with advanced filtering and tagging capabilities.',
-      icon: 'Users',
+      id: 'content-marketing',
+      title: 'Content Marketing',
+      description: 'Create compelling content that attracts, engages, and converts your target audience into loyal customers.',
+      icon: 'FileText',
       color: 'success',
       features: [
-        'Unlimited contact storage',
-        'Advanced segmentation',
-        'Custom tags and fields',
-        'Import/export capabilities'
+        'Content strategy development',
+        'Blog & article writing',
+        'Video content creation',
+        'Content distribution'
       ],
       demo: {
-        title: 'Contact Segments',
-        content: 'VIP Customers: 1,247\nNew Subscribers: 3,456\nActive Buyers: 2,891\nWin-back Targets: 567'
+        title: 'Content Performance',
+        content: 'Blog Posts: 50+/month\nVideo Views: 125K\nEmail Subscribers: +2,000\nLead Generation: 340/month'
       }
     }
   ];
@@ -106,22 +106,32 @@ const BenefitsGrid = () => {
   };
 
   return (
-    <section id="features" className="py-16 lg:py-24 bg-surface">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="features" className="py-12 lg:py-20 bg-gradient-to-b from-white via-gray-50/20 to-white relative overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-20 left-10 w-64 h-64 bg-primary rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 right-10 w-48 h-48 bg-secondary rounded-full blur-3xl"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-text-primary mb-6">
-            Everything You Need to{' '}
-            <span className="text-gradient">Succeed</span>
+        <div className="text-center mb-12 lg:mb-16">
+          <div className="inline-flex items-center bg-primary-50 text-primary-700 px-4 py-2 rounded-full text-sm font-medium mb-5">
+            <Icon name="Zap" size={16} className="mr-2" />
+            Our Core Services
+          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-5 leading-tight tracking-tight">
+            SOLUSAN Digital Marketing{' '}
+            <span className="text-gradient bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Solutions</span>
           </h2>
-          <p className="text-xl text-text-secondary max-w-3xl mx-auto">
-            Powerful features designed to help you create, automate, and optimize your WhatsApp marketing campaigns 
-            with professional results.
+          <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed font-normal">
+            As the leading <strong className="text-gray-900 font-semibold">Ahmedabad digital marketing agency</strong>, we offer comprehensive digital marketing services designed to help you create, optimize, and scale your marketing campaigns 
+            with professional results across <strong className="text-gray-900 font-semibold">Google Ads, Meta Ads, and all major platforms</strong> for businesses in Ahmedabad.
           </p>
         </div>
 
         {/* Benefits Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {benefits.map((benefit) => {
             const colors = getColorClasses(benefit.color);
             const isHovered = hoveredBenefit === benefit.id;
@@ -131,17 +141,17 @@ const BenefitsGrid = () => {
                 key={benefit.id}
                 onMouseEnter={() => setHoveredBenefit(benefit.id)}
                 onMouseLeave={() => setHoveredBenefit(null)}
-                className={`relative bg-white rounded-2xl p-6 border-2 transition-all duration-300 cursor-pointer ${
+                className={`relative bg-white rounded-3xl p-8 border-2 transition-all duration-300 cursor-pointer hover:-translate-y-2 ${
                   isHovered 
-                    ? `${colors.border} shadow-xl scale-105` 
-                    : 'border-border shadow-sm hover:shadow-md'
+                    ? `${colors.border} shadow-2xl scale-105` 
+                    : 'border-gray-200 shadow-lg hover:shadow-xl'
                 }`}
               >
                 {/* Icon */}
-                <div className={`w-16 h-16 ${colors.bg} rounded-xl flex items-center justify-center mb-6 transition-all duration-300 ${
-                  isHovered ? 'scale-110' : ''
+                <div className={`w-20 h-20 ${colors.bg} rounded-2xl flex items-center justify-center mb-6 transition-all duration-300 shadow-md ${
+                  isHovered ? 'scale-110 rotate-3' : ''
                 }`}>
-                  <Icon name={benefit.icon} size={32} className={colors.icon} />
+                  <Icon name={benefit.icon} size={36} className={colors.icon} />
                 </div>
 
                 {/* Content */}
@@ -204,32 +214,52 @@ const BenefitsGrid = () => {
         </div>
 
         {/* Success Metrics */}
-        <div className="mt-16 bg-white rounded-2xl p-8 shadow-lg border border-border">
-          <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold text-text-primary mb-2">
-              Proven Results Across Industries
+        <div className="mt-12 lg:mt-16 bg-gradient-to-br from-primary-50 via-white to-secondary-50 rounded-3xl p-8 lg:p-12 shadow-2xl border-2 border-primary-200">
+          <div className="text-center mb-8 lg:mb-12">
+            <div className="inline-flex items-center bg-primary text-white px-4 py-2 rounded-full text-sm font-medium mb-6">
+              <Icon name="Award" size={16} className="mr-2" />
+              Proven Results
+            </div>
+            <h3 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+              Digital Marketing Excellence in Numbers
             </h3>
-            <p className="text-text-secondary">
-              See how businesses like yours are succeeding with WhatsApp marketing
+            <p className="text-lg text-text-secondary max-w-2xl mx-auto">
+              Real results from real campaigns across Google Ads, Meta Ads, and all major platforms for businesses in Ahmedabad
             </p>
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary mb-2">98%</div>
-              <div className="text-sm text-text-secondary">Message Delivery Rate</div>
+            <div className="text-center bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow">
+              <div className="w-16 h-16 bg-primary-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Icon name="Users" size={28} className="text-primary" />
+              </div>
+              <div className="text-4xl md:text-5xl font-bold text-primary mb-2">95%</div>
+              <div className="text-sm font-semibold text-text-primary mb-1">Client Satisfaction</div>
+              <div className="text-xs text-text-secondary">Rated 5 stars</div>
             </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-success mb-2">10x</div>
-              <div className="text-sm text-text-secondary">Higher Engagement vs Email</div>
+            <div className="text-center bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow">
+              <div className="w-16 h-16 bg-success-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Icon name="TrendingUp" size={28} className="text-success" />
+              </div>
+              <div className="text-4xl md:text-5xl font-bold text-success mb-2">3x</div>
+              <div className="text-sm font-semibold text-text-primary mb-1">Average ROI</div>
+              <div className="text-xs text-text-secondary">ROI improvement</div>
             </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-accent mb-2">300%</div>
-              <div className="text-sm text-text-secondary">Average ROI Increase</div>
+            <div className="text-center bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow">
+              <div className="w-16 h-16 bg-accent-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Icon name="BarChart3" size={28} className="text-accent" />
+              </div>
+              <div className="text-4xl md:text-5xl font-bold text-accent mb-2">340%</div>
+              <div className="text-sm font-semibold text-text-primary mb-1">Traffic Growth</div>
+              <div className="text-xs text-text-secondary">Average increase</div>
             </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-secondary mb-2">15min</div>
-              <div className="text-sm text-text-secondary">Setup Time</div>
+            <div className="text-center bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow">
+              <div className="w-16 h-16 bg-secondary-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Icon name="Zap" size={28} className="text-secondary" />
+              </div>
+              <div className="text-4xl md:text-5xl font-bold text-secondary mb-2">24hr</div>
+              <div className="text-sm font-semibold text-text-primary mb-1">Quick Start</div>
+              <div className="text-xs text-text-secondary">Campaign launch</div>
             </div>
           </div>
         </div>

@@ -344,11 +344,11 @@ const FeatureComparison = ({ isAnnual, openBookDemoModal }) => {
                 <span className="text-sm text-text-secondary">Ready to get started?</span>
               </div>
            
-              <div className="text-center">
+              {/* <div className="text-center">
                 <Button variant="primary" size="sm" fullWidth className="shadow-cta" onClick={openBookDemoModal}>
                   Demo Free
                 </Button>
-              </div>
+              </div> */}
               <div className="text-center">
                 <Button variant="outline" size="sm" fullWidth>
                   Contact Sales

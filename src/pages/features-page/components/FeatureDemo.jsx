@@ -3,16 +3,28 @@ import Icon from '../../../components/AppIcon';
 import Button from '../../../components/ui/Button';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const FeatureDemo = ({ title, description, demoType, interactive = false }) => {
+const FeatureDemo = ({ title, description, demoType, interactive = false, metrics }) => {
   const [isActive, setIsActive] = useState(false);
+
+  // Parse description to handle HTML-like bold tags
+  const parseDescription = (desc) => {
+    if (!desc) return '';
+    return desc.split(/(<strong>.*?<\/strong>)/g).map((part, i) => {
+      if (part.startsWith('<strong>')) {
+        const text = part.replace(/<\/?strong>/g, '');
+        return <strong key={i} className="text-gray-900 font-semibold">{text}</strong>;
+      }
+      return part;
+    });
+  };
 
   const renderDemo = () => {
     switch (demoType) {
-      case 'bulk-messaging':
+      case 'seo-optimization':
         return (
           <div className="bg-surface rounded-lg p-6 border border-border">
             <div className="flex items-center justify-between mb-4">
-              <h4 className="text-lg font-semibold text-text-primary">Bulk Message Campaign</h4>
+              <h4 className="text-lg font-semibold text-text-primary">SEO Campaign Dashboard</h4>
               <div className="flex items-center space-x-2">
                 <span className="text-sm text-text-secondary">Status:</span>
                 <span className="px-2 py-1 rounded-full text-xs bg-success-100 text-success-600">Active</span>
@@ -22,26 +34,26 @@ const FeatureDemo = ({ title, description, demoType, interactive = false }) => {
             <div className="space-y-4">
               <div className="flex items-center justify-between p-3 bg-background rounded-lg">
                 <div className="flex items-center space-x-3">
-                  <Icon name="Users" size={20} className="text-primary" />
-                  <span className="text-sm font-medium">Target Audience</span>
+                  <Icon name="Search" size={20} className="text-primary" />
+                  <span className="text-sm font-medium">Keywords Ranked</span>
                 </div>
-                <span className="text-sm text-text-secondary">2,847 contacts</span>
+                <span className="text-sm font-bold text-primary">45+ keywords</span>
               </div>
               
               <div className="flex items-center justify-between p-3 bg-background rounded-lg">
                 <div className="flex items-center space-x-3">
-                  <Icon name="MessageSquare" size={20} className="text-primary" />
-                  <span className="text-sm font-medium">Message Template</span>
+                  <Icon name="TrendingUp" size={20} className="text-success" />
+                  <span className="text-sm font-medium">Organic Traffic</span>
                 </div>
-                <span className="text-sm text-text-secondary">Holiday Sale 2024</span>
+                <span className="text-sm font-bold text-success">+340%</span>
               </div>
               
               <div className="flex items-center justify-between p-3 bg-background rounded-lg">
                 <div className="flex items-center space-x-3">
-                  <Icon name="Calendar" size={20} className="text-primary" />
-                  <span className="text-sm font-medium">Schedule</span>
+                  <Icon name="Link" size={20} className="text-accent" />
+                  <span className="text-sm font-medium">Backlinks Built</span>
                 </div>
-                <span className="text-sm text-text-secondary">Dec 25, 2024 - 9:00 AM</span>
+                <span className="text-sm font-bold text-accent">1,200+</span>
               </div>
               
               {interactive && (
@@ -49,74 +61,67 @@ const FeatureDemo = ({ title, description, demoType, interactive = false }) => {
                   variant={isActive ? "success" : "primary"}
                   onClick={() => setIsActive(!isActive)}
                   className="w-full"
-                  iconName={isActive ? "Check" : "Send"}
+                  iconName={isActive ? "Check" : "BarChart2"}
                   iconPosition="right"
                 >
-                  {isActive ? "Campaign Sent Successfully" : "Send Campaign"}
+                  {isActive ? "Campaign Optimized" : "View Full Report"}
                 </Button>
               )}
             </div>
           </div>
         );
         
-      case 'automation':
+      case 'social-campaigns':
         return (
           <div className="bg-surface rounded-lg p-6 border border-border">
             <div className="flex items-center justify-between mb-4">
-              <h4 className="text-lg font-semibold text-text-primary">Welcome Automation Flow</h4>
+              <h4 className="text-lg font-semibold text-text-primary">Social Media Campaign</h4>
               <div className="flex items-center space-x-2">
                 <Icon name="Play" size={16} className="text-success-600" />
-                <span className="text-sm text-success-600">Running</span>
+                <span className="text-sm text-success-600">Active</span>
               </div>
             </div>
             
             <div className="space-y-4">
               <div className="flex items-center space-x-4">
                 <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
-                  <Icon name="UserPlus" size={20} className="text-primary" />
+                  <Icon name="Share2" size={20} className="text-primary" />
                 </div>
                 <div className="flex-1">
-                  <div className="text-sm font-medium text-text-primary">New Contact Added</div>
-                  <div className="text-xs text-text-secondary">Trigger: User signs up</div>
+                  <div className="text-sm font-medium text-text-primary">Multi-Platform Reach</div>
+                  <div className="text-xs text-text-secondary">Facebook, Instagram, LinkedIn, Twitter</div>
                 </div>
               </div>
               
-              <div className="flex items-center space-x-4">
-                <div className="w-1 h-8 bg-border ml-5"></div>
-              </div>
-              
-              <div className="flex items-center space-x-4">
-                <div className="w-10 h-10 bg-warning-100 rounded-full flex items-center justify-center">
-                  <Icon name="Clock" size={20} className="text-warning-600" />
+              <div className="grid grid-cols-2 gap-3">
+                <div className="bg-background p-3 rounded-lg">
+                  <div className="text-xs text-text-secondary mb-1">Reach</div>
+                  <div className="text-lg font-bold text-primary">125K</div>
                 </div>
-                <div className="flex-1">
-                  <div className="text-sm font-medium text-text-primary">Wait 2 Minutes</div>
-                  <div className="text-xs text-text-secondary">Delay before first message</div>
+                <div className="bg-background p-3 rounded-lg">
+                  <div className="text-xs text-text-secondary mb-1">Engagement</div>
+                  <div className="text-lg font-bold text-success">4.8%</div>
                 </div>
-              </div>
-              
-              <div className="flex items-center space-x-4">
-                <div className="w-1 h-8 bg-border ml-5"></div>
               </div>
               
               <div className="flex items-center space-x-4">
                 <div className="w-10 h-10 bg-success-100 rounded-full flex items-center justify-center">
-                  <Icon name="MessageCircle" size={20} className="text-success-600" />
+                  <Icon name="TrendingUp" size={20} className="text-success-600" />
                 </div>
                 <div className="flex-1">
-                  <div className="text-sm font-medium text-text-primary">Send Welcome Message</div>
-                  <div className="text-xs text-text-secondary">Template: Welcome to WhatsApp Marketing Pro</div>
+                  <div className="text-sm font-medium text-text-primary">ROI Performance</div>
+                  <div className="text-xs text-text-secondary">3.2x return on ad spend</div>
                 </div>
               </div>
             </div>
           </div>
         );
         
-      case 'analytics':
+      case 'google-ads':
         return (
           <div className="bg-surface rounded-lg p-6 border border-border">
             <div className="flex items-center justify-between mb-4">
-              <h4 className="text-lg font-semibold text-text-primary">Campaign Analytics</h4>
+              <h4 className="text-lg font-semibold text-text-primary">PPC Campaign Performance</h4>
               <div className="flex items-center space-x-2">
                 <Icon name="RefreshCw" size={16} className="text-text-secondary" />
                 <span className="text-sm text-text-secondary">Live</span>
@@ -126,38 +131,38 @@ const FeatureDemo = ({ title, description, demoType, interactive = false }) => {
             <div className="grid grid-cols-2 gap-4 mb-6">
               <div className="bg-background p-4 rounded-lg">
                 <div className="flex items-center space-x-2 mb-2">
-                  <Icon name="Send" size={16} className="text-primary" />
-                  <span className="text-sm font-medium text-text-secondary">Messages Sent</span>
-                </div>
-                <div className="text-2xl font-bold text-text-primary">2,847</div>
-                <div className="text-xs text-success-600">+12% from last week</div>
-              </div>
-              
-              <div className="bg-background p-4 rounded-lg">
-                <div className="flex items-center space-x-2 mb-2">
                   <Icon name="Eye" size={16} className="text-primary" />
-                  <span className="text-sm font-medium text-text-secondary">Read Rate</span>
+                  <span className="text-sm font-medium text-text-secondary">Impressions</span>
                 </div>
-                <div className="text-2xl font-bold text-text-primary">98.2%</div>
-                <div className="text-xs text-success-600">+2.1% from last week</div>
+                <div className="text-2xl font-bold text-text-primary">450K</div>
+                <div className="text-xs text-success-600">+23% from last week</div>
               </div>
               
               <div className="bg-background p-4 rounded-lg">
                 <div className="flex items-center space-x-2 mb-2">
                   <Icon name="MousePointer" size={16} className="text-primary" />
-                  <span className="text-sm font-medium text-text-secondary">Click Rate</span>
+                  <span className="text-sm font-medium text-text-secondary">Clicks</span>
                 </div>
-                <div className="text-2xl font-bold text-text-primary">24.7%</div>
-                <div className="text-xs text-success-600">+5.2% from last week</div>
+                <div className="text-2xl font-bold text-text-primary">12,500</div>
+                <div className="text-xs text-success-600">CTR: 2.8%</div>
               </div>
               
               <div className="bg-background p-4 rounded-lg">
                 <div className="flex items-center space-x-2 mb-2">
-                  <Icon name="DollarSign" size={16} className="text-primary" />
-                  <span className="text-sm font-medium text-text-secondary">Revenue</span>
+                  <Icon name="Target" size={16} className="text-primary" />
+                  <span className="text-sm font-medium text-text-secondary">Conversions</span>
                 </div>
-                <div className="text-2xl font-bold text-text-primary">₹12,450</div>
-                <div className="text-xs text-success-600">+18.5% from last week</div>
+                <div className="text-2xl font-bold text-text-primary">456</div>
+                <div className="text-xs text-success-600">+18% from last week</div>
+              </div>
+              
+              <div className="bg-background p-4 rounded-lg">
+                <div className="flex items-center space-x-2 mb-2">
+                  <Icon name="TrendingUp" size={16} className="text-primary" />
+                  <span className="text-sm font-medium text-text-secondary">ROAS</span>
+                </div>
+                <div className="text-2xl font-bold text-text-primary">4.5x</div>
+                <div className="text-xs text-success-600">+12% from last week</div>
               </div>
             </div>
             
@@ -170,13 +175,13 @@ const FeatureDemo = ({ title, description, demoType, interactive = false }) => {
           </div>
         );
         
-      case 'contact-management':
+      case 'content-strategy':
         return (
           <div className="bg-surface rounded-lg p-6 border border-border">
             <div className="flex items-center justify-between mb-4">
-              <h4 className="text-lg font-semibold text-text-primary">Contact Management</h4>
+              <h4 className="text-lg font-semibold text-text-primary">Content Performance</h4>
               <Button variant="outline" size="sm" iconName="Plus" iconPosition="left">
-                Add Contact
+                New Post
               </Button>
             </div>
             
@@ -184,70 +189,82 @@ const FeatureDemo = ({ title, description, demoType, interactive = false }) => {
               <div className="flex items-center justify-between p-3 bg-background rounded-lg">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
-                    <Icon name="User" size={16} className="text-primary" />
+                    <Icon name="FileText" size={16} className="text-primary" />
                   </div>
                   <div>
-                    <div className="text-sm font-medium text-text-primary">John Smith</div>
-                    <div className="text-xs text-text-secondary">Premium Customer</div>
+                    <div className="text-sm font-medium text-text-primary">Blog Posts</div>
+                    <div className="text-xs text-text-secondary">50+ published this month</div>
                   </div>
                 </div>
                 <div className="flex items-center space-x-2">
                   <span className="px-2 py-1 rounded-full text-xs bg-success-100 text-success-600">Active</span>
-                  <Icon name="MoreHorizontal" size={16} className="text-text-secondary" />
                 </div>
               </div>
               
               <div className="flex items-center justify-between p-3 bg-background rounded-lg">
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
-                    <Icon name="User" size={16} className="text-primary" />
+                  <div className="w-10 h-10 bg-secondary-100 rounded-full flex items-center justify-center">
+                    <Icon name="Video" size={16} className="text-secondary" />
                   </div>
                   <div>
-                    <div className="text-sm font-medium text-text-primary">Sarah Johnson</div>
-                    <div className="text-xs text-text-secondary">VIP Customer</div>
+                    <div className="text-sm font-medium text-text-primary">Video Content</div>
+                    <div className="text-xs text-text-secondary">125K total views</div>
                   </div>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <span className="px-2 py-1 rounded-full text-xs bg-success-100 text-success-600">Active</span>
-                  <Icon name="MoreHorizontal" size={16} className="text-text-secondary" />
+                  <span className="px-2 py-1 rounded-full text-xs bg-success-100 text-success-600">Trending</span>
                 </div>
               </div>
               
               <div className="flex items-center justify-between p-3 bg-background rounded-lg">
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
-                    <Icon name="User" size={16} className="text-primary" />
+                  <div className="w-10 h-10 bg-accent-100 rounded-full flex items-center justify-center">
+                    <Icon name="Users" size={16} className="text-accent" />
                   </div>
                   <div>
-                    <div className="text-sm font-medium text-text-primary">Mike Wilson</div>
-                    <div className="text-xs text-text-secondary">Regular Customer</div>
+                    <div className="text-sm font-medium text-text-primary">Subscribers</div>
+                    <div className="text-xs text-text-secondary">+2,000 this month</div>
                   </div>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <span className="px-2 py-1 rounded-full text-xs bg-warning-100 text-warning-600">Inactive</span>
-                  <Icon name="MoreHorizontal" size={16} className="text-text-secondary" />
+                  <span className="px-2 py-1 rounded-full text-xs bg-primary-100 text-primary-600">Growing</span>
                 </div>
               </div>
             </div>
             
             <div className="mt-4 pt-4 border-t border-border">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-text-secondary">Total Contacts: 2,847</span>
-                <span className="text-text-secondary">Active: 2,652 (93.2%)</span>
+                <span className="text-text-secondary">Leads Generated: 340/month</span>
+                <span className="text-text-secondary">Engagement: 4.8%</span>
               </div>
             </div>
           </div>
         );
         
-  
-        
+      case 'technical-seo':
+      case 'local-seo':
+      case 'social-ads':
+      case 'conversion-optimization':
+      case 'blog-writing':
+      case 'video-content':
+      case 'community-management':
       default:
         return (
           <div className="bg-surface rounded-lg p-6 border border-border">
             <div className="text-center py-8">
-              <Icon name="Play" size={48} className="text-primary mx-auto mb-4" />
-              <h4 className="text-lg font-semibold text-text-primary mb-2">Interactive Demo</h4>
-              <p className="text-text-secondary">Experience the power of WhatsApp Marketing Pro</p>
+              <Icon name="BarChart2" size={48} className="text-primary mx-auto mb-4" />
+              <h4 className="text-lg font-semibold text-text-primary mb-2">Digital Marketing Service</h4>
+              <p className="text-text-secondary">Experience the power of SOLUSAN Digital Marketing</p>
+              <div className="mt-6 grid grid-cols-2 gap-4">
+                <div className="bg-background p-4 rounded-lg">
+                  <div className="text-2xl font-bold text-primary mb-1">95%</div>
+                  <div className="text-xs text-text-secondary">Client Satisfaction</div>
+                </div>
+                <div className="bg-background p-4 rounded-lg">
+                  <div className="text-2xl font-bold text-success mb-1">3x</div>
+                  <div className="text-xs text-text-secondary">Average ROI</div>
+                </div>
+              </div>
             </div>
           </div>
         );
@@ -255,13 +272,26 @@ const FeatureDemo = ({ title, description, demoType, interactive = false }) => {
   };
 
   return (
-    <div className="bg-background rounded-xl p-6 border border-border shadow-sm">
+    <div className="bg-white rounded-3xl p-8 border-2 border-gray-200 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group">
       <div className="mb-6">
-        <h3 className="text-xl font-bold text-text-primary mb-2">{title}</h3>
-        <p className="text-text-secondary">{description}</p>
+        <h3 className="text-2xl font-extrabold text-gray-900 mb-4 leading-tight">{title}</h3>
+        <p className="text-gray-600 leading-relaxed font-normal text-base">{parseDescription(description)}</p>
       </div>
       
       {renderDemo()}
+      
+      {metrics && (
+        <div className="mt-6 pt-6 border-t border-gray-200">
+          <div className="grid grid-cols-2 gap-4">
+            {Object.entries(metrics).map(([key, value], index) => (
+              <div key={index} className="text-center">
+                <div className="text-2xl font-bold text-primary mb-1">{value}</div>
+                <div className="text-xs text-text-secondary capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
