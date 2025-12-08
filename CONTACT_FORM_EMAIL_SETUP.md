@@ -106,3 +106,4 @@ If emails are not being received:
 3. Check Formspree dashboard for submissions
 4. Ensure recipient email is set to `zanand1828@gmail.com` in Formspree
 
+

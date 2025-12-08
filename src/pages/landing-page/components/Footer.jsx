@@ -82,9 +82,9 @@ const Footer = () => {
             {/* Logo */}
             <div className="mb-6">
               <img 
-                src="/assets/images/img-bg.png" 
+                src="assets\images\logo-f.png" 
                 alt="SOLUSAN - Best Ahmedabad Digital Marketing Agency | Google Ads & Meta Ads Management" 
-                className="h-24 w-auto max-w-[280px] object-contain" 
+                className="h-60 w-auto max-w-[480px] object-contain" 
               />
             </div>
             
